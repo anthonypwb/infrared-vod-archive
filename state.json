@@ -81,9 +81,9 @@
     }
   },
   "github_usage": {
-    "checked_at": "2026-11-27T19:35:32.215560+00:00",
+    "checked_at": "2026-11-28T18:22:13.842840+00:00",
     "month": "2026-11",
-    "observed_or_reserved_job_minutes": 202
+    "observed_or_reserved_job_minutes": 203
   },
   "github_usage_cache": {
     "month": "2026-11",
@@ -302,6 +302,13 @@
         "minutes": 1,
         "stamp": [
           "2026-11-27T15:34:03Z",
+          1
+        ]
+      },
+      "46057757153": {
+        "minutes": 1,
+        "stamp": [
+          "2026-11-27T19:35:40Z",
           1
         ]
       }
