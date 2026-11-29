@@ -78,13 +78,13 @@
       "46025978622-1": 1,
       "46057757153-1": 1,
       "46175460902-1": 1,
-      "github_other_jobs": 2
+      "github_other_jobs": 3
     }
   },
   "github_usage": {
-    "checked_at": "2026-11-28T18:22:13.842840+00:00",
+    "checked_at": "2026-11-29T18:49:07.849086+00:00",
     "month": "2026-11",
-    "observed_or_reserved_job_minutes": 203
+    "observed_or_reserved_job_minutes": 205
   },
   "github_usage_cache": {
     "month": "2026-11",
@@ -310,6 +310,20 @@
         "minutes": 1,
         "stamp": [
           "2026-11-27T19:35:40Z",
+          1
+        ]
+      },
+      "46175460902": {
+        "minutes": 1,
+        "stamp": [
+          "2026-11-28T18:22:24Z",
+          1
+        ]
+      },
+      "46193770066": {
+        "minutes": 1,
+        "stamp": [
+          "2026-11-28T21:52:30Z",
           1
         ]
       }
