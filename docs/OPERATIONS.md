@@ -11,13 +11,14 @@ and timezone `America/New_York`. It remains at 5:30 AM through daylight-saving
 changes (09:30 UTC during daylight time; 10:30 UTC during standard time).
 There is no evening check. GitHub schedules may be delayed and are not exact timers.
 
-`Archive Infrared VODs` has four modes:
+`Archive Infrared VODs` has five modes:
 
 | Mode | Behavior |
 | --- | --- |
 | `discover` | Read Kick channel/VOD metadata and the newest eligible HLS playlist; no credentials or video segments needed |
 | `pilot` | Request one complete public test upload from a verified account |
 | `verify` | Reconcile pending/uncertain uploads and check processing/public status |
+| `daily` | Claim the Eastern morning slot, then run the ordinary automatic check |
 | `auto` | Verify earlier work, then transfer at most one eligible available recording, oldest first, within limits |
 
 Worker runs and retries share one concurrency group. Runtime state lives on
@@ -167,3 +168,19 @@ and temporary two-hour catch-up cadence described above. The schedule is
 stream days. Each check verifies pending uploads and archives at most one oldest
 eligible completed Kick VOD. Failed attempts become eligible after 15 minutes but
 normally wait for the next daily scheduled run. The 1,000-minute cap remains in place.
+
+## Late delivery of the morning check
+
+The GitHub schedule still requests 5:30 AM in America/New_York. A separate
+5:30 AM Eastern clock checks Actions and the archive ledger. If GitHub has not
+delivered the check, it may start one guarded morning attempt. Both triggers
+use the same archive worker, connection switch, concurrency group and budget.
+
+The worker accepts a new daily check from 5:30 AM up to 6:00 AM Eastern.
+It records the date, run and attempt in `last_daily_check` on `archive-state`
+before discovery. A second trigger that morning skips the claimed date. A run
+created outside the window exits before touching Kick, YouTube or the ledger.
+GitHub may still display these late runs and count their short runner time.
+Once a worker starts in the window it can finish its transfer normally.
+A failed claimed attempt remains visible for operator review. An explicit
+operator dispatch in `auto`, `verify` or `pilot` mode retains its usual behavior.

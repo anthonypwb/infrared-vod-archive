@@ -7,6 +7,7 @@ import tempfile
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from .core import ArchiveError, read_config, reserve, settle, timestamp, upload_metadata, utcnow
 from .source import (acquire, discover_kick, eligible_date, ensure_media_tools, get_text,
                      parse_playlist, read_kick_source, resolve)
@@ -86,6 +87,11 @@ def reconcile(state, youtube, store):
             store.save(state)
 
 
+def morning_slot(now):
+    local = now.astimezone(ZoneInfo("America/New_York"))
+    return local.date().isoformat() if local.hour == 5 and local.minute >= 30 else None
+
+
 def run(mode, vod_id=None):
     config = read_config()
     if mode == "discover":
@@ -108,8 +114,27 @@ def run(mode, vod_id=None):
                     "reason": str(exc) if isinstance(exc, ArchiveError) else type(exc).__name__}
         print(json.dumps(report, indent=2))
         return
+    daily = mode == "daily" or os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    if daily and not morning_slot(utcnow()):
+        print("Outside the 5:30–6:00 AM Eastern start window; skipping the daily check.")
+        return
     store = StateStore()
     state = store.load()
+    if daily:
+        slot = morning_slot(utcnow())
+        if not slot or state.get("last_daily_check", {}).get("date") == slot:
+            print("No open morning slot; skipping the daily check.")
+            return
+        if state.get("budget_pause"):
+            print("Archive budget pause is active; skipping the daily check.")
+            return
+        # Workers share one concurrency group. Claim with a conditional state write
+        # before external work so a delayed or retried event cannot consume the slot twice.
+        state["last_daily_check"] = {"date": slot, "started_at": timestamp(),
+                                     "run_id": os.environ.get("GITHUB_RUN_ID"),
+                                     "attempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
+        store.save(state)
+        mode = "auto"
     started = time.monotonic()
 
     def budget_timeout(signum, frame):
@@ -245,7 +270,7 @@ def run(mode, vod_id=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("discover", "pilot", "verify", "auto"))
+    parser.add_argument("mode", choices=("discover", "pilot", "verify", "auto", "daily"))
     parser.add_argument("--vod-id")
     args = parser.parse_args()
     try:

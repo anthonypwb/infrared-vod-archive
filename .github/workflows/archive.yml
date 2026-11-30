@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Pilot uploads one complete VOD; verify checks existing uploads; discover downloads metadata only'
+        description: 'daily runs the guarded morning check; auto starts an operator-requested check'
         type: choice
-        options: [discover, pilot, verify, auto]
+        options: [discover, pilot, verify, auto, daily]
         default: discover
       vod_id:
         description: 'Optional exact Infrared VOD UUID for the pilot'
@@ -25,18 +25,20 @@ concurrency:
 
 jobs:
   archive:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ARCHIVE_CONNECTED == 'true')
+    if: github.ref == 'refs/heads/main' && (vars.ARCHIVE_CONNECTED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'daily'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
+          # A retry of a scheduled event must run the current morning and budget controls.
+          ref: ${{ github.event_name == 'schedule' && 'refs/heads/main' || github.sha }}
           persist-credentials: false
       - name: Check runtime
         run: python3 --version
       - name: Run archive worker
         env:
-          MODE: ${{ inputs.mode || 'auto' }}
+          MODE: ${{ inputs.mode || 'daily' }}
           VOD_ID: ${{ inputs.vod_id }}
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
