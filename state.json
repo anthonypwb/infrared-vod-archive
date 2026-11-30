@@ -5105,13 +5105,26 @@
       "first_seen": "2026-11-30T12:16:19.692910+00:00",
       "id": "fee43863-09f6-4d06-804d-6bae9b8ac475",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 8581.331667,
+        "height": 1080,
+        "output_bytes": 4929684346,
+        "sample_decode_passed": true,
+        "segments": 858,
+        "source_bytes": 5117482200,
+        "source_sha256": "b775b3af4c6eca0460578bfeeba4bbd7824c7305f740bf7a329a224e5a8c4e61",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/fee43863-09f6-4d06-804d-6bae9b8ac475",
       "started_at": "2026-11-30T02:19:49+00:00",
-      "status": "downloading",
-      "title": "NO APOLOGIES. ONLY WAR."
+      "status": "uploading",
+      "title": "NO APOLOGIES. ONLY WAR.",
+      "upload_started_at": "2026-11-30T12:23:26.889293+00:00"
     },
     "fef424ac-fa44-4a25-85f4-cfbbdf8f8160": {
       "attempts": 0,
