@@ -115,14 +115,18 @@ def run(mode, vod_id=None):
         print(json.dumps(report, indent=2))
         return
     daily = mode == "daily" or os.environ.get("GITHUB_EVENT_NAME") == "schedule"
-    if daily and not morning_slot(utcnow()):
+    slot = morning_slot(utcnow()) if daily else None
+    if daily and not slot:
         print("Outside the 5:30–6:00 AM Eastern start window; skipping the daily check.")
         return
+    if daily and os.environ.get("GITHUB_EVENT_NAME") == "push":
+        if os.environ.get("CLOCK_MESSAGE") != f"Morning archive check {slot}":
+            print("Clock request does not match this Eastern date; skipping the daily check.")
+            return
     store = StateStore()
     state = store.load()
     if daily:
-        slot = morning_slot(utcnow())
-        if not slot or state.get("last_daily_check", {}).get("date") == slot:
+        if morning_slot(utcnow()) != slot or state.get("last_daily_check", {}).get("date") == slot:
             print("No open morning slot; skipping the daily check.")
             return
         if state.get("budget_pause"):

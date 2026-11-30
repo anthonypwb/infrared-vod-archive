@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '30 5 * * *'
       timezone: 'America/New_York'
+  push:
+    branches: [archive-clock]
+    paths: [daily-check.txt]
   workflow_dispatch:
     inputs:
       mode:
@@ -25,20 +28,23 @@ concurrency:
 
 jobs:
   archive:
-    if: github.ref == 'refs/heads/main' && (vars.ARCHIVE_CONNECTED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'daily'))
+    if: >-
+      (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/archive-clock')) &&
+      (vars.ARCHIVE_CONNECTED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'daily'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          # A retry of a scheduled event must run the current morning and budget controls.
-          ref: ${{ github.event_name == 'schedule' && 'refs/heads/main' || github.sha }}
+          # Morning triggers always use the current implementation on the default branch.
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || 'refs/heads/main' }}
           persist-credentials: false
       - name: Check runtime
         run: python3 --version
       - name: Run archive worker
         env:
           MODE: ${{ inputs.mode || 'daily' }}
+          CLOCK_MESSAGE: ${{ github.event.head_commit.message }}
           VOD_ID: ${{ inputs.vod_id }}
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

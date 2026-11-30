@@ -27,7 +27,15 @@ class MorningCheckTests(unittest.TestCase):
             run("auto")
             store.assert_not_called()
 
-    def test_both_triggers_share_one_durable_claim(self):
+    def test_stale_clock_request_cannot_claim_today(self):
+        now = datetime.fromisoformat("2026-12-01T10:35:00+00:00")
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="push", CLOCK_MESSAGE="Morning archive check 2026-11-30"), \
+                patch("archive.worker.utcnow", return_value=now), \
+                patch("archive.worker.StateStore") as store:
+            run("daily")
+            store.assert_not_called()
+
+    def test_all_daily_triggers_share_one_durable_claim(self):
         store = MagicMock()
         state = {}
         store.load.return_value = state
@@ -35,8 +43,8 @@ class MorningCheckTests(unittest.TestCase):
         with patch("archive.worker.StateStore", return_value=store), \
                 patch("archive.worker.utcnow", return_value=now), \
                 patch("archive.worker.admit", return_value=False) as admit:
-            for event in ("workflow_dispatch", "schedule"):
-                with patch.dict(os.environ, GITHUB_EVENT_NAME=event):
+            for event in ("push", "schedule", "workflow_dispatch"):
+                with patch.dict(os.environ, GITHUB_EVENT_NAME=event, CLOCK_MESSAGE="Morning archive check 2026-12-01"):
                     run("daily")
         self.assertEqual(state["last_daily_check"]["date"], "2026-12-01")
         store.save.assert_called_once_with(state)

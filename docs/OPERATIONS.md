@@ -173,7 +173,12 @@ normally wait for the next daily scheduled run. The 1,000-minute cap remains in 
 
 The GitHub schedule still requests 5:30 AM in America/New_York. A separate
 5:30 AM Eastern clock checks Actions and the archive ledger. If GitHub has not
-delivered the check, it may start one guarded morning attempt. Both triggers
+delivered the check, the backup updates only `daily-check.txt` on the
+`archive-clock` branch, with commit message `Morning archive check YYYY-MM-DD`
+using the Eastern date. This push starts the existing workflow and checks out
+current `main`. An old request cannot claim a later date. Keep the workflow
+definition on the clock branch in sync when changing its trigger or controls.
+Both triggers
 use the same archive worker, connection switch, concurrency group and budget.
 
 The worker accepts a new daily check from 5:30 AM up to 6:00 AM Eastern.
