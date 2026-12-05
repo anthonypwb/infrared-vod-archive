@@ -1315,8 +1315,15 @@
       "title": "2025-07-21 UCLA COLLEGE LIBS CONFRONT THE CHAIRMAN"
     },
     "3c02a9f0-acb2-487f-a1b9-0ea584ae3390": {
+      "archived_at": "2026-12-05T00:54:32.198456+00:00",
       "attempts": 1,
       "date": "2026-12-04",
+      "duration_check": {
+        "difference_seconds": 0.9843330000003334,
+        "source_seconds": 15571.015667,
+        "tolerance_seconds": 778.5507833500001,
+        "youtube_seconds": 15572.0
+      },
       "first_seen": "2026-12-05T00:20:00.548846+00:00",
       "id": "3c02a9f0-acb2-487f-a1b9-0ea584ae3390",
       "is_pilot": false,
@@ -1333,13 +1340,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a23f57-f250-746e-b6e3-4b0a64157380",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a23f57-f250-746e-b6e3-4b0a64157380",
       "started_at": "2026-12-04T04:37:38+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "MASTER GUIDE TO ALL POLITICS",
       "upload_started_at": "2026-12-05T00:33:58.333139+00:00",
       "youtube_id": "OUry4cEqPCc"
