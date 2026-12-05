@@ -3934,8 +3934,15 @@
       "youtube_id": "DW-z7IjE3C8"
     },
     "bf1d2b86-3417-402e-be42-b502aaf54619": {
+      "archived_at": "2026-12-05T01:05:04.639611+00:00",
       "attempts": 2,
       "date": "2026-12-02",
+      "duration_check": {
+        "difference_seconds": 0.21833300000071176,
+        "source_seconds": 12805.781667,
+        "tolerance_seconds": 640.28908335,
+        "youtube_seconds": 12806.0
+      },
       "first_seen": "2026-12-05T00:20:00.548853+00:00",
       "id": "bf1d2b86-3417-402e-be42-b502aaf54619",
       "is_pilot": false,
@@ -3952,14 +3959,14 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a234c2-bbb8-76fe-9b5a-cf3b80f281dd",
       "retry_after": "2026-12-05T00:35:05.038208+00:00",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a234c2-bbb8-76fe-9b5a-cf3b80f281dd",
       "started_at": "2026-12-02T03:18:27+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "NO SURRENDER - CONQUER ALL ENEMIES",
       "upload_started_at": "2026-12-05T00:50:43.506667+00:00",
       "youtube_id": "wvFN05LkfBg"
