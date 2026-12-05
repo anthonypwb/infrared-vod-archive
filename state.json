@@ -3924,6 +3924,18 @@
       "first_seen": "2026-12-05T00:20:00.548853+00:00",
       "id": "bf1d2b86-3417-402e-be42-b502aaf54619",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 12805.781667,
+        "height": 1080,
+        "output_bytes": 7354465480,
+        "sample_decode_passed": true,
+        "segments": 1278,
+        "source_bytes": 7635947496,
+        "source_sha256": "2d9c5b1686bd50d156cccf66fc4efb38296e83cde4d8d63d4592ccb673217326",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "note": "Unsupported HLS layout; manual handling required",
       "public_vod_id": "01a234c2-bbb8-76fe-9b5a-cf3b80f281dd",
@@ -3932,8 +3944,9 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a234c2-bbb8-76fe-9b5a-cf3b80f281dd",
       "started_at": "2026-12-02T03:18:27+00:00",
-      "status": "downloading",
-      "title": "NO SURRENDER - CONQUER ALL ENEMIES"
+      "status": "uploading",
+      "title": "NO SURRENDER - CONQUER ALL ENEMIES",
+      "upload_started_at": "2026-12-05T00:50:43.506667+00:00"
     },
     "c1089d5c-403d-4ae7-930c-16e8943a12cc": {
       "attempts": 0,
