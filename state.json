@@ -87,11 +87,6 @@
       "github_other_jobs": 2
     }
   },
-  "budget_pause": {
-    "at": "2026-12-05T00:15:37.314223+00:00",
-    "month": "2026-12",
-    "reason": "GitHub job usage could not be verified; no transfer started"
-  },
   "github_usage": {
     "checked_at": "2026-12-02T10:34:50.180442+00:00",
     "month": "2026-12",
