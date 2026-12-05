@@ -1330,9 +1330,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a23f57-f250-746e-b6e3-4b0a64157380",
       "started_at": "2026-12-04T04:37:38+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "MASTER GUIDE TO ALL POLITICS",
-      "upload_started_at": "2026-12-05T00:33:58.333139+00:00"
+      "upload_started_at": "2026-12-05T00:33:58.333139+00:00",
+      "youtube_id": "OUry4cEqPCc"
     },
     "3c2d46f3-565d-4fd2-820f-06dcec628436": {
       "archived_at": "2026-11-21T17:43:44.753224+00:00",
