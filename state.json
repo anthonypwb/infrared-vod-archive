@@ -84,13 +84,13 @@
     },
     "2026-12": {
       "46862568944-1": 1,
-      "github_other_jobs": 2
+      "github_other_jobs": 9
     }
   },
   "github_usage": {
-    "checked_at": "2026-12-02T10:34:50.180442+00:00",
+    "checked_at": "2026-12-05T00:19:57.689612+00:00",
     "month": "2026-12",
-    "observed_or_reserved_job_minutes": 2
+    "observed_or_reserved_job_minutes": 10
   },
   "github_usage_cache": {
     "month": "2026-12",
@@ -106,6 +106,34 @@
         "minutes": 1,
         "stamp": [
           "2026-12-02T08:10:31Z",
+          1
+        ]
+      },
+      "46862568944": {
+        "minutes": 1,
+        "stamp": [
+          "2026-12-02T10:35:00Z",
+          1
+        ]
+      },
+      "47109046187": {
+        "minutes": 1,
+        "stamp": [
+          "2026-12-03T12:47:30Z",
+          1
+        ]
+      },
+      "47407352752": {
+        "minutes": 1,
+        "stamp": [
+          "2026-12-04T19:21:13Z",
+          1
+        ]
+      },
+      "47452961914": {
+        "minutes": 3,
+        "stamp": [
+          "2026-12-05T00:15:40Z",
           1
         ]
       },
