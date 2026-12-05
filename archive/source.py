@@ -19,12 +19,21 @@ HEADERS = {"User-Agent": "InfraredArchive/1.0", "Referer": "https://kick.com/"}
 DATE = re.compile(r"\b(20\d{2}-\d{2}-\d{2})\b")
 KICK_CHANNEL = "https://kick.com/api/v2/channels/infrared"
 KICK_VIDEOS = KICK_CHANNEL + "/videos"
+PUBLIC_VIDEOS = "https://web.kick.com/api/v1/channels/129849/videos"
 
 
-def kick_json(url):
-    if url not in (KICK_CHANNEL, KICK_VIDEOS):
-        raise ArchiveError("Unexpected Kick metadata endpoint")
-    status, _, body = request(url, headers={**HEADERS, "Accept": "application/json"})
+def kick_json(url, *, playback_id=None):
+    options = {"headers": {**HEADERS, "Accept": "application/json"}}
+    if playback_id is None:
+        if url not in (KICK_CHANNEL, KICK_VIDEOS, PUBLIC_VIDEOS):
+            raise ArchiveError("Unexpected Kick metadata endpoint")
+    else:
+        if not valid_uuid(playback_id) or url != f"https://web.kick.com/api/v1/stream/{playback_id}/playback":
+            raise ArchiveError("Unexpected Kick playback endpoint")
+        options["headers"]["Content-Type"] = "application/json"
+        options.update(method="POST", data=json.dumps({"video_player": {"player": {}},
+            "video_session": {}, "user_session": {"non_personalised_ads": True}}).encode())
+    status, _, body = request(url, **options)
     if status != 200:
         raise ArchiveError(f"Kick metadata unavailable: HTTP {status}")
     try:
@@ -67,9 +76,8 @@ def parse_kick_videos(payload, channel_id):
         master = item.get("source")
         if not isinstance(master, str):
             raise ArchiveError("Kick recording has no playback source")
-        allowed_url(master, MEDIA_HOSTS)
-        if not urlparse(master).path.endswith(".m3u8"):
-            raise ArchiveError("Unsupported Kick playback source")
+        if master:
+            check_master(master)
         row = {"id": vod_id, "title": " ".join(title.split()), "date": started.date().isoformat(),
                "started_at": started.isoformat(), "source_provider": "kick", "source_channel_id": channel_id,
                "source_url": f"https://kick.com/infrared/videos/{vod_id}", "master_url": master}
@@ -78,13 +86,63 @@ def parse_kick_videos(payload, channel_id):
         rows[vod_id] = row
     return list(rows.values())
 
+def check_master(master):
+    if not isinstance(master, str) or not master:
+        raise ArchiveError("Kick did not supply a recording playlist")
+    allowed_url(master, MEDIA_HOSTS)
+    if not urlparse(master).path.endswith(".m3u8"):
+        raise ArchiveError("Unsupported Kick playback source")
+    return master
+
+
+def bind_public_recordings(rows, payload, config):
+    """Keep the old archive key and bind the current public player by exact channel, time and title."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        raise ArchiveError("Kick public recording index layout changed")
+    matches = {}
+    for item in payload["data"]:
+        channel = item.get("channel") or {}
+        if channel.get("id") != config["source_channel_id"] or channel.get("slug") != config["source_channel"]:
+            raise ArchiveError("Kick public recording channel mismatch")
+        if item.get("status") != "public" or item.get("is_live") is not False or not item.get("end_time"):
+            continue
+        public_id = item.get("id")
+        if not valid_uuid(public_id):
+            raise ArchiveError("Kick public recording ID is invalid")
+        started = datetime.fromisoformat(item["start_time"].replace("Z", "+00:00"))
+        if started.tzinfo is None:
+            raise ArchiveError("Kick public recording has no time zone")
+        key = (started.astimezone(timezone.utc).isoformat(), " ".join(item["title"].split()))
+        if key in matches:
+            raise ArchiveError("Ambiguous Kick public recording")
+        matches[key] = public_id
+    bound = []
+    claimed = set()
+    for row in rows:
+        if not row["master_url"]:
+            public_id = matches.get((row["started_at"], row["title"]))
+            if not public_id:
+                continue
+            if public_id in claimed:
+                raise ArchiveError("Conflicting Kick archive keys for one public recording")
+            claimed.add(public_id)
+            row["public_vod_id"] = public_id
+            row["source_url"] = f"https://kick.com/infrared/videos/{public_id}"
+        bound.append(row)
+    if rows and not bound:
+        raise ArchiveError("No eligible Kick records matched the public recording index")
+    return bound
+
 
 def discover_kick(config):
     channel = kick_json(KICK_CHANNEL)
     if (not isinstance(channel, dict) or channel.get("slug") != "infrared"
             or channel.get("id") != config["source_channel_id"]):
         raise ArchiveError("Kick source channel identity did not match Infrared")
-    return parse_kick_videos(kick_json(KICK_VIDEOS), config["source_channel_id"])
+    rows = parse_kick_videos(kick_json(KICK_VIDEOS), config["source_channel_id"])
+    if any(not row["master_url"] for row in rows):
+        return bind_public_recordings(rows, kick_json(PUBLIC_VIDEOS), config)
+    return rows
 
 
 def read_kick_source(vod, rows):
@@ -92,7 +150,17 @@ def read_kick_source(vod, rows):
     matches = [row for row in rows if row["id"] == vod["id"]]
     if len(matches) != 1:
         raise ArchiveError("Recording is absent from Kick's current public completed VOD index")
-    return matches[0]["master_url"]
+    row = matches[0]
+    if row["master_url"]:
+        return row["master_url"]
+    public_id = row.get("public_vod_id")
+    if not valid_uuid(public_id):
+        raise ArchiveError("Missing verified Kick public recording ID")
+    playback = kick_json(f"https://web.kick.com/api/v1/stream/{public_id}/playback", playback_id=public_id)
+    session = playback.get("video_session") or {}
+    if str(session.get("creator_id")) != str(row["source_channel_id"]):
+        raise ArchiveError("Kick playback channel mismatch")
+    return check_master((playback.get("playback_url") or {}).get("vod"))
 
 
 def ensure_media_tools():

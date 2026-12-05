@@ -76,6 +76,34 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaises(ArchiveError):
             kick_json("https://kick.com/api/v2/channels/other/videos")
 
+    def test_empty_source_preserves_archive_key_and_resolves_current_public_player(self):
+        legacy = self.kick_fixture()[0]
+        legacy["source"] = ""
+        public_id = "01a234c2-bbb8-76fe-9b5a-cf3b80f281dd"
+        identity = {"id": 129849, "slug": "infrared"}
+        public = {"id": public_id, "channel": identity, "status": "public", "is_live": False,
+                  "end_time": "2026-10-20T04:00:00Z", "start_time": "2026-10-20T01:38:12Z",
+                  "title": legacy["session_title"]}
+        answer = {"video_session": {"creator_id": "129849"}, "playback_url": {"vod": BASE}}
+        with patch("archive.source.kick_json", side_effect=[identity, [legacy], {"data": [public]}, answer]) as api:
+            rows = discover(read_config())
+            self.assertEqual(rows[0]["id"], legacy["video"]["uuid"])
+            self.assertEqual(rows[0]["source_url"], f"https://kick.com/infrared/videos/{public_id}")
+            self.assertEqual(read_kick_source(rows[0], rows), BASE)
+            api.assert_called_with(f"https://web.kick.com/api/v1/stream/{public_id}/playback", playback_id=public_id)
+        for item in (dict(public, is_live=True), dict(public, status="private"),
+                     dict(public, start_time="2026-10-20T01:38:13Z"), dict(public, title="Other")):
+            with patch("archive.source.kick_json", side_effect=[identity, [legacy], {"data": [item]}]):
+                with self.assertRaises(ArchiveError):
+                    discover(read_config())
+        with patch("archive.source.kick_json", side_effect=[identity, [legacy], {"data": [public, public]}]):
+            with self.assertRaises(ArchiveError):
+                discover(read_config())
+        for result in (dict(answer, video_session={"creator_id": "1"}),
+                       dict(answer, playback_url={"vod": "https://outside.example/file.m3u8"})):
+            with patch("archive.source.kick_json", return_value=result), self.assertRaises(ArchiveError):
+                read_kick_source(rows[0], rows)
+
     def test_site_heading_does_not_prefix_stream_title(self):
         page = Page()
         page.feed('<h1>Infrared Content Catalog</h1><main><h1>Stream title</h1></main>')
