@@ -3944,7 +3944,7 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "Unsupported HLS layout; manual handling required",
+      "note": "YouTube is still processing the upload",
       "public_vod_id": "01a234c2-bbb8-76fe-9b5a-cf3b80f281dd",
       "retry_after": "2026-12-05T00:35:05.038208+00:00",
       "source_channel_id": 129849,
