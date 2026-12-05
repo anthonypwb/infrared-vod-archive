@@ -3944,9 +3944,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a234c2-bbb8-76fe-9b5a-cf3b80f281dd",
       "started_at": "2026-12-02T03:18:27+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "NO SURRENDER - CONQUER ALL ENEMIES",
-      "upload_started_at": "2026-12-05T00:50:43.506667+00:00"
+      "upload_started_at": "2026-12-05T00:50:43.506667+00:00",
+      "youtube_id": "wvFN05LkfBg"
     },
     "c1089d5c-403d-4ae7-930c-16e8943a12cc": {
       "attempts": 0,
