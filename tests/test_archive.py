@@ -149,6 +149,15 @@ class DiscoveryTests(unittest.TestCase):
             with self.assertRaises(ArchiveError):
                 parse_playlist(text, BASE)
 
+    def test_hls_initial_sequence_is_distinct_from_an_internal_timestamp_break(self):
+        header = "#EXTM3U\n#EXT-X-DISCONTINUITY-SEQUENCE:0\n#EXT-X-DISCONTINUITY\n#EXT-X-KEY:METHOD=NONE\n"
+        chunk = "#EXTINF:6,\na.ts\n"
+        self.assertEqual(len(parse_playlist(header + chunk + "#EXT-X-ENDLIST", BASE)), 1)
+        for tag in ("#EXT-X-DISCONTINUITY", "#EXT-X-MAP:URI=\"init.mp4\"", "#EXT-X-KEY:METHOD=AES-128",
+                    "#EXT-X-GAP", "#EXT-X-BYTERANGE:128"):
+            with self.assertRaisesRegex(ArchiveError, "before segment 2"):
+                parse_playlist(header + chunk + tag + "\n" + chunk + "#EXT-X-ENDLIST", BASE)
+
 
 class StateTests(unittest.TestCase):
     def test_backfill_processes_oldest_current_unarchived_recordings_first(self):

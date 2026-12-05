@@ -328,12 +328,19 @@ def resolve(master):
 def parse_playlist(text, base):
     if not text.startswith("#EXTM3U") or "#EXT-X-ENDLIST" not in text:
         raise ArchiveError("Live or incomplete source playlist")
-    unsupported = ("#EXT-X-KEY", "#EXT-X-BYTERANGE", "#EXT-X-DISCONTINUITY", "#EXT-X-MAP", "#EXT-X-GAP")
-    if any(item in text for item in unsupported):
-        raise ArchiveError("Unsupported HLS layout; manual handling required")
+    unsupported = {"#EXT-X-KEY", "#EXT-X-BYTERANGE", "#EXT-X-DISCONTINUITY", "#EXT-X-MAP", "#EXT-X-GAP"}
     rows, duration = [], None
     for line in text.splitlines():
         line = line.strip()
+        tag = line.partition(":")[0]
+        if tag in unsupported:
+            if line == "#EXT-X-KEY:METHOD=NONE":
+                continue
+            if line == "#EXT-X-DISCONTINUITY" and not rows and duration is None:
+                continue
+            raise ArchiveError(f"Unsupported HLS {tag} before segment {len(rows) + 1}")
+        if tag == "#EXT-X-DISCONTINUITY-SEQUENCE" and (rows or not re.fullmatch(r"#EXT-X-DISCONTINUITY-SEQUENCE:[0-9]+", line)):
+            raise ArchiveError("Invalid HLS discontinuity sequence")
         if line.startswith("#EXTINF:"):
             duration = float(line.split(":", 1)[1].split(",")[0])
             if not math.isfinite(duration) or not 0 < duration <= 120:

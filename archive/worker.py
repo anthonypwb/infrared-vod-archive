@@ -102,10 +102,23 @@ def run(mode, vod_id=None):
                   "examples": [{k: v for k, v in row.items() if k != "master_url"} for row in rows[:5]],
                   "media_downloaded": False}
         recent = [v for v in rows if eligible_date(v["date"], config["max_source_age_days"])]
+        if vod_id:
+            recent = [v for v in recent if vod_id in (v["id"], v.get("public_vod_id"))]
+            if len(recent) != 1:
+                raise ArchiveError("Requested recording absent or ambiguous in the current source index")
         if recent:
             latest = sorted(recent, key=lambda v: (v["started_at"], v["id"]), reverse=True)[0]
             try:
                 variant, playlist = resolve(read_kick_source(latest, rows))
+                layout, segment_count = {}, 0
+                for line in playlist.splitlines():
+                    tag = line.strip().partition(":")[0]
+                    if tag == "#EXTINF":
+                        segment_count += 1
+                    elif tag in {"#EXT-X-MAP", "#EXT-X-DISCONTINUITY", "#EXT-X-GAP", "#EXT-X-BYTERANGE", "#EXT-X-KEY"}:
+                        detail = layout.setdefault(tag, {"count": 0, "first_after_segments": segment_count})
+                        detail["count"] += 1
+                report["playlist_layout"] = {"segments": segment_count, "tags": layout}
                 segments = parse_playlist(playlist, variant)
                 report["source_preflight"] = {"id": latest["id"], "status": "accessible_complete_playlist",
                     "segments": len(segments), "duration_seconds": sum(s["duration"] for s in segments)}
