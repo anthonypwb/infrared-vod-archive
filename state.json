@@ -2473,14 +2473,27 @@
       "first_seen": "2026-12-09T10:35:50.134918+00:00",
       "id": "6ddf73c4-7320-462e-8902-1c9cd4fd7fc9",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 14671.664667,
+        "height": 1080,
+        "output_bytes": 8427881137,
+        "sample_decode_passed": true,
+        "segments": 1465,
+        "source_bytes": 8749507028,
+        "source_sha256": "52a531512e659c415833ebca4b41015c415f454e9ef0cec90b6a6faf767cdf88",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a258de-1880-7c5a-a8f9-84488f64e12b",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a258de-1880-7c5a-a8f9-84488f64e12b",
       "started_at": "2026-12-09T03:34:40+00:00",
-      "status": "downloading",
-      "title": "The Truth"
+      "status": "uploading",
+      "title": "The Truth",
+      "upload_started_at": "2026-12-09T10:48:00.125832+00:00"
     },
     "6e6a6ada-5c30-4542-b400-55039e5772fe": {
       "attempts": 0,
