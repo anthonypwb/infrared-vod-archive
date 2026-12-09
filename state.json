@@ -4669,9 +4669,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a24e82-1a58-7e85-9d3c-edc160d041ff",
       "started_at": "2026-12-07T03:17:59+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "WE ARE WINNING BIG TIME",
-      "upload_started_at": "2026-12-09T04:59:30.586586+00:00"
+      "upload_started_at": "2026-12-09T04:59:30.586586+00:00",
+      "youtube_id": "I100PyU6FyI"
     },
     "e4ec0eb0-1a24-4ca0-b7ec-c79e3019bd0a": {
       "attempts": 0,
