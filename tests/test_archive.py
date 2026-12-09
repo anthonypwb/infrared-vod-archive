@@ -346,8 +346,18 @@ class MediaIntegrationTests(unittest.TestCase):
                             "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "3",
                             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-f", "mpegts", str(source)],
                            check=True, capture_output=True, timeout=30)
+            config = read_config()
+            # Transport overhead puts the input over budget while the complete MP4 fits.
+            config["max_output_bytes"] = source.stat().st_size - 1
             with patch("archive.source.request", return_value=(200, {}, source.read_bytes())):
-                report = acquire([{"duration": 3, "url": BASE}], output, read_config(), lambda: None)
+                report = acquire([{"duration": 3, "url": BASE}], output, config, lambda: None)
+                self.assertGreater(report["source_bytes"], config["max_output_bytes"])
+                self.assertLess(report["output_bytes"], config["max_output_bytes"])
+                config["max_output_bytes"] = 4096
+                with self.assertRaisesRegex(ArchiveError, "temporary file limit"):
+                    acquire([{"duration": 3, "url": BASE}], Path(temp) / "oversize.mp4", config, lambda: None)
+                if os.name == "posix":
+                    self.assertLessEqual((Path(temp) / "oversize.mp4").stat().st_size, 4096)
             self.assertEqual(report["video_codec"], "h264")
             self.assertEqual(report["audio_codec"], "aac")
             self.assertTrue(report["sample_decode_passed"])

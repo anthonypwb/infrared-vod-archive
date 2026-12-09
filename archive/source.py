@@ -407,12 +407,25 @@ def acquire(rows, path, config, gate):
     cap = min(config["max_output_bytes"], free - config["disk_reserve_bytes"])
     if cap <= 0:
         raise ArchiveError("Insufficient temporary disk space")
+    # Kick's transport packets pass through a pipe. Only the remuxed MP4 uses
+    # this disk allowance. Enforce it even when FFmpeg flushes its trailer.
+    def limit_output_file():
+        import resource
+        soft, hard = resource.getrlimit(resource.RLIMIT_FSIZE)
+        limit = cap if soft == resource.RLIM_INFINITY else min(soft, cap)
+        resource.setrlimit(resource.RLIMIT_FSIZE, (limit, hard))
+
+    def check_output_limit():
+        if path.exists() and path.stat().st_size >= cap:
+            raise ArchiveError(f"Remuxed output reached the temporary file limit of {cap} bytes")
+
     digest = hashlib.sha256()
     with tempfile.TemporaryFile() as err:
         process = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y",
                                     "-protocol_whitelist", "pipe", "-f", "mpegts", "-i", "pipe:0",
                                     "-map", "0:v:0", "-map", "0:a:0", "-c", "copy", "-f", "mp4", str(path)],
-                                   stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=err)
+                                   stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=err,
+                                   preexec_fn=limit_output_file if os.name == "posix" else None)
         total, segment = 0, 0
         try:
             for segment, row in enumerate(rows, 1):
@@ -424,22 +437,22 @@ def acquire(rows, path, config, gate):
                 if len(body) < 188 or body[0] != 0x47 or (len(body) > 188 and body[188] != 0x47):
                     raise ArchiveError("Source segment is not MPEG-TS")
                 total += len(body)
-                if total > cap or (path.exists() and path.stat().st_size > cap):
-                    raise ArchiveError("Full-quality source exceeds temporary storage limit")
+                check_output_limit()
                 if shutil.disk_usage(path.parent).free < config["disk_reserve_bytes"]:
                     raise ArchiveError("Temporary disk reserve reached")
                 digest.update(body)
                 process.stdin.write(body)
             process.stdin.close()
-            if process.wait(timeout=90):
+            returncode = process.wait(timeout=90)
+            check_output_limit()
+            if returncode:
                 raise remux_error(process, err, segment, total, path)
         except BrokenPipeError:
+            check_output_limit()
             raise remux_error(process, err, segment, total, path) from None
         finally:
             if process.poll() is None:
                 process.kill()
                 process.wait()
-    if path.stat().st_size > cap:
-        raise ArchiveError("Output exceeds temporary storage limit")
     return {**probe_file(path, expected), "source_sha256": digest.hexdigest(),
             "source_bytes": total, "output_bytes": path.stat().st_size, "segments": len(rows)}
