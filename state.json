@@ -4649,6 +4649,18 @@
       "first_seen": "2026-12-07T10:30:43.349438+00:00",
       "id": "e3d8f818-9cc0-468c-886b-0b4a4a1bf013",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 16798.081667,
+        "height": 1080,
+        "output_bytes": 9647270701,
+        "sample_decode_passed": true,
+        "segments": 1679,
+        "source_bytes": 10021305032,
+        "source_sha256": "54f4dbefeb898d5cbbd371f73b2f64032caeead68eeebc4f68e2ecf0826207f8",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "note": "Full-quality source exceeds temporary storage limit",
       "public_vod_id": "01a24e82-1a58-7e85-9d3c-edc160d041ff",
@@ -4657,8 +4669,9 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a24e82-1a58-7e85-9d3c-edc160d041ff",
       "started_at": "2026-12-07T03:17:59+00:00",
-      "status": "downloading",
-      "title": "WE ARE WINNING BIG TIME"
+      "status": "uploading",
+      "title": "WE ARE WINNING BIG TIME",
+      "upload_started_at": "2026-12-09T04:59:30.586586+00:00"
     },
     "e4ec0eb0-1a24-4ca0-b7ec-c79e3019bd0a": {
       "attempts": 0,
