@@ -4652,8 +4652,15 @@
       "title": "2026-03-30 ISR*EL LOSING | IRAN INVASION | NO KINGS"
     },
     "e3d8f818-9cc0-468c-886b-0b4a4a1bf013": {
+      "archived_at": "2026-12-09T05:21:04.342830+00:00",
       "attempts": 3,
       "date": "2026-12-07",
+      "duration_check": {
+        "difference_seconds": 0.9183330000014394,
+        "source_seconds": 16798.081667,
+        "tolerance_seconds": 839.90408335,
+        "youtube_seconds": 16799.0
+      },
       "first_seen": "2026-12-07T10:30:43.349438+00:00",
       "id": "e3d8f818-9cc0-468c-886b-0b4a4a1bf013",
       "is_pilot": false,
@@ -4670,14 +4677,14 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a24e82-1a58-7e85-9d3c-edc160d041ff",
       "retry_after": "2026-12-08T10:59:37.626437+00:00",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a24e82-1a58-7e85-9d3c-edc160d041ff",
       "started_at": "2026-12-07T03:17:59+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "WE ARE WINNING BIG TIME",
       "upload_started_at": "2026-12-09T04:59:30.586586+00:00",
       "youtube_id": "I100PyU6FyI"
