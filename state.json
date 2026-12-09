@@ -4662,7 +4662,7 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "Full-quality source exceeds temporary storage limit",
+      "note": "YouTube is still processing the upload",
       "public_vod_id": "01a24e82-1a58-7e85-9d3c-edc160d041ff",
       "retry_after": "2026-12-08T10:59:37.626437+00:00",
       "source_channel_id": 129849,
