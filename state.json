@@ -2491,9 +2491,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a258de-1880-7c5a-a8f9-84488f64e12b",
       "started_at": "2026-12-09T03:34:40+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "The Truth",
-      "upload_started_at": "2026-12-09T10:48:00.125832+00:00"
+      "upload_started_at": "2026-12-09T10:48:00.125832+00:00",
+      "youtube_id": "kd3nwyCIgqw"
     },
     "6e6a6ada-5c30-4542-b400-55039e5772fe": {
       "attempts": 0,
