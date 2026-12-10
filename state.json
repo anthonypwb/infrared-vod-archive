@@ -2483,8 +2483,15 @@
       "title": "2026-06-04 ACP ON TOP | LIVE WITH JACKSON TURKEY"
     },
     "6ddf73c4-7320-462e-8902-1c9cd4fd7fc9": {
+      "archived_at": "2026-12-10T10:30:54.158495+00:00",
       "attempts": 1,
       "date": "2026-12-09",
+      "duration_check": {
+        "difference_seconds": 0.33533300000090094,
+        "source_seconds": 14671.664667,
+        "tolerance_seconds": 733.58323335,
+        "youtube_seconds": 14672.0
+      },
       "first_seen": "2026-12-09T10:35:50.134918+00:00",
       "id": "6ddf73c4-7320-462e-8902-1c9cd4fd7fc9",
       "is_pilot": false,
@@ -2501,13 +2508,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a258de-1880-7c5a-a8f9-84488f64e12b",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a258de-1880-7c5a-a8f9-84488f64e12b",
       "started_at": "2026-12-09T03:34:40+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "The Truth",
       "upload_started_at": "2026-12-09T10:48:00.125832+00:00",
       "youtube_id": "kd3nwyCIgqw"
