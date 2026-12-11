@@ -407,6 +407,20 @@
       "status": "discovered",
       "title": "2024-07-01 \ud83d\udd34 RED PILL NEWS | FREE PALESTINE \ud83c\uddf5\ud83c\uddf8 |"
     },
+    "01a26360-e828-799b-baa9-7deebae49236": {
+      "attempts": 0,
+      "date": "2026-12-11",
+      "first_seen": "2026-12-11T10:31:02.769373+00:00",
+      "id": "01a26360-e828-799b-baa9-7deebae49236",
+      "new_since_monitoring": true,
+      "public_vod_id": "01a26360-e828-799b-baa9-7deebae49236",
+      "source_channel_id": 129849,
+      "source_provider": "kick",
+      "source_url": "https://kick.com/infrared/videos/01a26360-e828-799b-baa9-7deebae49236",
+      "started_at": "2026-12-11T04:33:45+00:00",
+      "status": "discovered",
+      "title": "Get ready..."
+    },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
       "date": "2026-04-08",
