@@ -413,14 +413,27 @@
       "first_seen": "2026-12-11T10:31:02.769373+00:00",
       "id": "01a26360-e828-799b-baa9-7deebae49236",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 15462.531667,
+        "height": 1080,
+        "output_bytes": 8892763021,
+        "sample_decode_passed": true,
+        "segments": 1546,
+        "source_bytes": 9233972500,
+        "source_sha256": "77d82b8bedf5286bacfd63170b9aff6040baffc9e4eb14435034c0a8bd2071b2",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a26360-e828-799b-baa9-7deebae49236",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a26360-e828-799b-baa9-7deebae49236",
       "started_at": "2026-12-11T04:33:45+00:00",
-      "status": "downloading",
-      "title": "Get ready..."
+      "status": "uploading",
+      "title": "Get ready...",
+      "upload_started_at": "2026-12-11T10:39:23.528708+00:00"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
