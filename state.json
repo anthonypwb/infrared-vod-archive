@@ -431,9 +431,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a26360-e828-799b-baa9-7deebae49236",
       "started_at": "2026-12-11T04:33:45+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "Get ready...",
-      "upload_started_at": "2026-12-11T10:39:23.528708+00:00"
+      "upload_started_at": "2026-12-11T10:39:23.528708+00:00",
+      "youtube_id": "-R-jeYkaSqQ"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
