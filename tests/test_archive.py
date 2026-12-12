@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 from archive.core import ArchiveError, allowed_url, read_config, reserve, settle, upload_metadata
-from archive.source import (Page, acquire, discover_kick, eligible_date, kick_json, parse_inventory,
+from archive.source import (acquire, discover_kick, eligible_date, kick_json, fetch_playlist,
                             parse_kick_videos, parse_playlist, read_kick_source, resolve)
 from archive.worker import automatic_candidates, can_attempt, discover, merge_inventory, reconcile, weekly_count
 from archive.youtube import YouTube, duration_seconds, next_offset
@@ -25,7 +25,7 @@ class DiscoveryTests(unittest.TestCase):
     def test_direct_kick_discovery_works_without_a_transcript(self):
         payload = self.kick_fixture()
         with patch("archive.source.kick_json", side_effect=[{"slug": "infrared", "id": 129849}, payload]) as api, \
-                patch("archive.worker.get_text") as transcript:
+                patch("archive.source.request") as network:
             rows = discover(read_config())
         self.assertEqual(rows[0]["id"], "4a6c5907-0018-4293-9ab5-8df1990edc8f")
         self.assertEqual(rows[0]["date"], "2026-10-20")
@@ -33,7 +33,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(rows[0]["source_url"], f"https://kick.com/infrared/videos/{rows[0]['id']}")
         self.assertEqual(read_kick_source(rows[0], rows), payload[0]["source"])
         self.assertEqual(api.call_count, 2)
-        transcript.assert_not_called()
+        network.assert_not_called()
 
     def test_wrong_channel_and_changed_schema_are_rejected(self):
         cfg = read_config()
@@ -104,19 +104,15 @@ class DiscoveryTests(unittest.TestCase):
             with patch("archive.source.kick_json", return_value=result), self.assertRaises(ArchiveError):
                 read_kick_source(rows[0], rows)
 
-    def test_site_heading_does_not_prefix_stream_title(self):
-        page = Page()
-        page.feed('<h1>Infrared Content Catalog</h1><main><h1>Stream title</h1></main>')
-        self.assertEqual(page.title, 'Stream title')
+    def test_playlist_rejects_transcript_site_before_network_access(self):
+        with patch("archive.source.request") as network, self.assertRaises(ArchiveError):
+            fetch_playlist("https://infrared-transcripts.pages.dev/video.m3u8")
+        network.assert_not_called()
 
-    def test_only_exact_infrared_kick_paths_and_matching_date(self):
-        html = f'''<ul><li>2026-10-20 <a href="/en/kick/infrared/{VOD}/">Stream</a></li>
-        <li><a href="/en/youtube/infrared/{VOD}/">Other</a></li>
-        <li><a href="https://evil.example/en/kick/infrared/{VOD}/">Wrong</a></li></ul>'''
-        rows = parse_inventory(html)
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["date"], "2026-10-20")
-        self.assertEqual(rows[0]["title"], "Stream")
+    def test_playlist_requires_successful_response(self):
+        with patch("archive.source.request", return_value=(403, {}, b"denied")):
+            with self.assertRaisesRegex(ArchiveError, "HTTP 403"):
+                fetch_playlist(BASE)
 
     def test_undated_and_stale_sources_not_eligible(self):
         self.assertFalse(eligible_date(None, 21, NOW.date()))
@@ -137,7 +133,7 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_full_quality_selected_without_downscaling(self):
         master = '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\n1080.m3u8\n'
-        with patch("archive.source.get_text", side_effect=[master, "playlist"]):
+        with patch("archive.source.fetch_playlist", side_effect=[master, "playlist"]):
             url, _ = resolve(BASE)
         self.assertTrue(url.endswith("1080.m3u8"))
 

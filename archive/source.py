@@ -8,15 +8,12 @@ import shutil
 import subprocess
 import tempfile
 from datetime import date, datetime, timedelta, timezone
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from .core import ArchiveError, allowed_url, request, utcnow, valid_uuid
 
-SITE = "https://infrared-transcripts.pages.dev"
 MEDIA_HOSTS = ("kick.com", ".kick.com", ".cloudfront.net")
 HEADERS = {"User-Agent": "InfraredArchive/1.0", "Referer": "https://kick.com/"}
-DATE = re.compile(r"\b(20\d{2}-\d{2}-\d{2})\b")
 KICK_CHANNEL = "https://kick.com/api/v2/channels/infrared"
 KICK_VIDEOS = KICK_CHANNEL + "/videos"
 PUBLIC_VIDEOS = "https://web.kick.com/api/v1/channels/129849/videos"
@@ -177,116 +174,12 @@ def ensure_media_tools():
             raise ArchiveError("FFmpeg installation failed on the archive runner")
 
 
-def page_url(vod_id):
-    if not valid_uuid(vod_id):
-        raise ArchiveError("Invalid source VOD ID")
-    return f"{SITE}/en/kick/infrared/{vod_id}/"
-
-
-def get_text(url, media=False):
-    allowed_url(url, MEDIA_HOSTS if media else ("infrared-transcripts.pages.dev",))
+def fetch_playlist(url):
+    allowed_url(url, MEDIA_HOSTS)
     status, _, body = request(url, headers=HEADERS)
     if status != 200:
         raise ArchiveError(f"Source unavailable: HTTP {status}")
     return body.decode("utf-8")
-
-
-class Inventory(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = {}
-        self.current = None
-        self.frames = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag in ("li", "tr", "article"):
-            self.frames.append({"tag": tag, "text": [], "ids": []})
-        if tag == "a":
-            href = urljoin(SITE, attrs.get("href", ""))
-            match = re.fullmatch(re.escape(SITE) + r"/en/kick/infrared/([0-9a-f-]{36})/?", href)
-            if match and valid_uuid(match[1]):
-                self.current = match[1]
-                self.links.setdefault(self.current, {"id": self.current, "title": "", "date": None,
-                                                     "source_url": page_url(self.current)})
-                for frame in self.frames:
-                    frame["ids"].append(self.current)
-
-    def handle_data(self, text):
-        for frame in self.frames:
-            frame["text"].append(text)
-        if self.current:
-            self.links[self.current]["title"] += text
-
-    def handle_endtag(self, tag):
-        if tag == "a":
-            self.current = None
-        if self.frames and self.frames[-1]["tag"] == tag:
-            frame = self.frames.pop()
-            dates = set(DATE.findall(" ".join(frame["text"])))
-            if len(dates) == 1 and len(set(frame["ids"])) == 1:
-                self.links[frame["ids"][0]]["date"] = dates.pop()
-
-
-def parse_inventory(html):
-    parser = Inventory()
-    parser.feed(html)
-    for vod in parser.links.values():
-        vod["title"] = " ".join(vod["title"].split())
-        dates = DATE.findall(vod["title"])
-        if not vod["date"] and len(set(dates)) == 1:
-            vod["date"] = dates[0]
-    return list(parser.links.values())
-
-
-class Page(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.video = False
-        self.h1 = False
-        self.title = ""
-        self.dates = set()
-        self.sources = set()
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "video":
-            self.video = True
-        if tag == "h1":
-            self.h1 = True
-            self.title = ""
-        if (tag == "video" or (tag == "source" and self.video)) and attrs.get("src"):
-            self.sources.add(attrs["src"])
-        if tag == "time" and attrs.get("datetime"):
-            self.dates.update(DATE.findall(attrs["datetime"]))
-        if tag == "meta" and (attrs.get("property") == "article:published_time"
-                              or attrs.get("name") in ("date", "datePublished")):
-            self.dates.update(DATE.findall(attrs.get("content", "")))
-
-    def handle_endtag(self, tag):
-        if tag == "video":
-            self.video = False
-        if tag == "h1":
-            self.h1 = False
-
-    def handle_data(self, text):
-        if self.h1:
-            self.title += text
-
-
-def read_page(vod):
-    parser = Page()
-    parser.feed(get_text(page_url(vod["id"])))
-    if parser.title.strip():
-        vod["title"] = " ".join(parser.title.split())
-    if not vod.get("date") and len(parser.dates) == 1:
-        vod["date"] = next(iter(parser.dates))
-    if len(parser.sources) != 1:
-        raise ArchiveError("Source page has absent or ambiguous video")
-    master = allowed_url(next(iter(parser.sources)), MEDIA_HOSTS)
-    if not urlparse(master).path.endswith(".m3u8"):
-        raise ArchiveError("Unsupported source format")
-    return master
 
 
 def eligible_date(value, max_age, today=None):
@@ -302,7 +195,7 @@ def eligible_date(value, max_age, today=None):
 
 
 def resolve(master):
-    text = get_text(master, media=True)
+    text = fetch_playlist(master)
     if not text.startswith("#EXTM3U"):
         raise ArchiveError("Not an HLS playlist")
     if "#EXT-X-STREAM-INF" not in text:
@@ -322,7 +215,7 @@ def resolve(master):
     if not variants:
         raise ArchiveError("No supported muxed source-quality rendition")
     selected = max(variants)[2]
-    return selected, get_text(selected, media=True)
+    return selected, fetch_playlist(selected)
 
 
 def parse_playlist(text, base):
