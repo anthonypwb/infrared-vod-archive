@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from .core import ArchiveError, read_config, reserve, settle, timestamp, upload_metadata, utcnow
-from .source import (acquire, discover_kick, eligible_date, ensure_media_tools, get_text,
+from .source import (acquire, discover_kick, eligible_date, ensure_media_tools, fetch_playlist,
                      parse_playlist, read_kick_source, resolve)
 from .state import StateStore
 from .budget import admit, has_room, pause
@@ -96,18 +96,18 @@ def run(mode, vod_id=None):
     config = read_config()
     if mode == "discover":
         rows = discover(config)
+        recent = [v for v in rows if eligible_date(v["date"], config["max_source_age_days"])]
         report = {"discovery_source": "kick", "entries": len(rows),
                   "dated_entries": sum(bool(v["date"]) for v in rows),
-                  "recent_entries": sum(eligible_date(v["date"], config["max_source_age_days"]) for v in rows),
+                  "recent_entries": len(recent),
                   "examples": [{k: v for k, v in row.items() if k != "master_url"} for row in rows[:5]],
                   "media_downloaded": False}
-        recent = [v for v in rows if eligible_date(v["date"], config["max_source_age_days"])]
         if vod_id:
             recent = [v for v in recent if vod_id in (v["id"], v.get("public_vod_id"))]
             if len(recent) != 1:
                 raise ArchiveError("Requested recording absent or ambiguous in the current source index")
         if recent:
-            latest = sorted(recent, key=lambda v: (v["started_at"], v["id"]), reverse=True)[0]
+            latest = max(recent, key=lambda v: (v["started_at"], v["id"]))
             try:
                 variant, playlist = resolve(read_kick_source(latest, rows))
                 layout, segment_count = {}, 0
@@ -240,7 +240,7 @@ def run(mode, vod_id=None):
             # Completed source must remain unchanged across a short settling period.
             time.sleep(config["source_settle_seconds"])
             gate()
-            if get_text(variant, media=True) != playlist:
+            if fetch_playlist(variant) != playlist:
                 raise ArchiveError("Source is still changing; retry later")
             ensure_media_tools()
             gate()

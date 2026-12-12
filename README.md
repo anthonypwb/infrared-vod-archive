@@ -9,16 +9,15 @@ for one eligible VOD weekly, with mandatory matching transcripts and the user's
 strict word filter. Historical publication is currently disabled pending verified
 Rumble access; new Kick archiving keeps its existing schedule.
 
-## Current status
+## Check the archive
 
-Implementation and automated tests are installed. YouTube was connected on
-October 20, 2026, and the first pilot was requested. Check the
-[live workflow](https://github.com/anthonypwb/infrared-vod-archive/actions/workflows/archive.yml)
-and [runtime state](https://github.com/anthonypwb/infrared-vod-archive/blob/archive-state/state.json)
-for the current result. The [connection guide](docs/CONNECT-YOUTUBE.md) also covers reconnection.
-After the pilot passes source media checks, YouTube processing, full-duration and
-public-visibility checks, subsequent scheduled runs archive available recordings oldest first.
-Human playback review of the first upload remains recommended before increasing volume.
+- Check the [latest workflow runs](https://github.com/anthonypwb/infrared-vod-archive/actions/workflows/archive.yml)
+  for errors and [runtime state](https://github.com/anthonypwb/infrared-vod-archive/blob/archive-state/state.json)
+  for the queue, pilot verification and upload outcomes.
+- Use [Operations](docs/OPERATIONS.md) for recovery and the
+  [connection guide](docs/CONNECT-YOUTUBE.md) for reconnection.
+- Daily discovery uses Kick directly. Older transcript links remain in state as
+  provenance only. Historical Rumble screening has its own transcript requirements.
 
 ## Operating defaults
 
@@ -77,7 +76,7 @@ some allowance can remain unused because the next full attempt would not fit.
 - Prevent simultaneous workers with a repository concurrency group and reject
   stale state writes using GitHub's content SHA.
 
-## Limits of this pilot
+## Coverage limits
 
 The 1,000-minute allowance takes priority over rescuing every stream. Removing the
 weekly cap lets the backlog clear at scheduled intervals, but expiry, source failures
