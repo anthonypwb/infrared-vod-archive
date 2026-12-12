@@ -76,7 +76,7 @@ def reserve(state, key, minutes, cap, now=None):
     ledger = state.setdefault("budget", {}).setdefault(month, {})
     if key in ledger:
         raise ArchiveError("Duplicate budget reservation")
-    if sum(ledger.values()) + minutes > cap:
+    if cap is not None and sum(ledger.values()) + minutes > cap:
         raise ArchiveError("Monthly archive runtime allowance reached")
     ledger[key] = minutes
     return month

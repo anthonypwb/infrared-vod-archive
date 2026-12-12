@@ -132,7 +132,7 @@ class HistoryControlTests(unittest.TestCase):
         self.assertFalse(weekly_slot(history,NOW))
 
     def test_shared_cap_history_cap_and_kick_reserve(self):
-        cfg, config = read_history_config(), read_config()
+        cfg, config = read_history_config(), dict(read_config(), monthly_runtime_minutes=1000)
         state = {'budget':{'2026-10':{'jobs':770}},'history':{'budget':{'2026-10':{'history':205}}}}
         self.assertTrue(history_admitted(state,cfg,config,NOW))
         state['budget']['2026-10']['jobs'] = 771

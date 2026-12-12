@@ -1,17 +1,14 @@
 name: Archive Infrared VODs
 on:
+  # Inventory wake-up only. A delayed start remains valid.
   schedule:
-    - cron: '30 5 * * *'
-      timezone: 'America/New_York'
-  push:
-    branches: [archive-clock]
-    paths: [daily-check.txt]
+    - cron: '17 */4 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'daily runs the guarded morning check; auto starts an operator-requested check'
+        description: 'auto drains eligible recordings, verify only reconciles existing uploads'
         type: choice
-        options: [discover, pilot, verify, auto, daily]
+        options: [discover, pilot, verify, auto]
         default: discover
       vod_id:
         description: 'Optional exact Infrared VOD UUID for the pilot'
@@ -29,22 +26,20 @@ concurrency:
 jobs:
   archive:
     if: >-
-      (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/archive-clock')) &&
-      (vars.ARCHIVE_CONNECTED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'daily'))
+      github.ref == 'refs/heads/main' &&
+      (vars.ARCHIVE_CONNECTED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'discover'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          # Morning triggers always use the current implementation on the default branch.
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || 'refs/heads/main' }}
+          ref: main
           persist-credentials: false
       - name: Check runtime
         run: python3 --version
       - name: Run archive worker
         env:
-          MODE: ${{ inputs.mode || 'daily' }}
-          CLOCK_MESSAGE: ${{ github.event.head_commit.message }}
+          MODE: ${{ inputs.mode || 'auto' }}
           VOD_ID: ${{ inputs.vod_id }}
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

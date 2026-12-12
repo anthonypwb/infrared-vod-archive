@@ -85,7 +85,8 @@ def sync_usage(store, state, config, now=None):
 
 
 def has_room(used, config):
-    return used + config["run_reservation_minutes"] + HEADROOM <= config["monthly_runtime_minutes"]
+    cap = config["monthly_runtime_minutes"]
+    return cap is None or used + config["run_reservation_minutes"] + HEADROOM <= cap
 
 
 def set_archive_enabled(store, enabled):
@@ -105,6 +106,9 @@ def pause(store, state, reason):
 
 
 def admit(store, state, config):
+    if config["monthly_runtime_minutes"] is None:
+        # No monthly job-history API sweep, self-disable or account setting change.
+        return not state.get("budget_pause")
     try:
         used = sync_usage(store, state, config)
     except Exception:

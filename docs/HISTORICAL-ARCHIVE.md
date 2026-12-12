@@ -8,7 +8,7 @@ per UTC calendar week (Monday–Sunday)**, earliest eligible original broadcast 
 
 The initial twice-monthly proposal was superseded by the user's explicit
 one-VOD-weekly correction. There is no June 7 cutoff. This does not change the
-existing twice-daily new-Kick workflow or Talonsight.
+independent new-Kick workflow or Talonsight.
 
 ## Current activation status
 
@@ -19,7 +19,7 @@ The cloud-browser approval gate also denied Rumble access. Do not work around
 that denial or a source security challenge. There has been no historical media
 download or YouTube upload.
 
-`history.yml` has a separate Saturday 14:37 UTC schedule and a configuration
+`history.yml` is manual only and retains a configuration
 gate. While disabled it writes a local diagnostic report, makes no Rumble or
 YouTube requests, and does not create state entries. Its normal upload path is
 prepared but cannot be considered operational until live source extraction,
@@ -65,10 +65,9 @@ pipeline and does not restore the canceled transcript-based tag enrichment.
 6. Deduplicate both Rumble channels against one another and against uploads in
    this archive's state using original title/date; source markers also prevent
    re-uploading historical records after an uncertain response.
-7. Preserve new Kick priority, the 1,000-minute repository cap, a 180-minute
-   Kick reserve, and a 250-minute historical sublimit within the same cap.
-   The 45-minute reservation is settled to rounded actual use. Talonsight's
-   repository and allocation are not modified.
+7. This inactive importer keeps its own historic source and usage restrictions.
+   The active Kick worker has no project minute cap. No historical import was
+   enabled by the Kick workflow update.
 8. Download one source MP4, verify full byte length, duration, audio/video and
    decode samples. Re-fetch the exact transcript and require the same hash and
    a fresh filter pass immediately before upload.

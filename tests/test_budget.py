@@ -54,7 +54,7 @@ class BudgetTests(unittest.TestCase):
             self.assertEqual(sync_usage(Mock(), state, read_config(), NOW), 45)
 
     def test_budget_boundary_and_insufficient_budget_disables_schedule(self):
-        cfg = read_config()
+        cfg = dict(read_config(), monthly_runtime_minutes=1000)
         self.assertTrue(has_room(950, cfg))
         self.assertFalse(has_room(951, cfg))
         store, state = Mock(), {}
@@ -69,7 +69,7 @@ class BudgetTests(unittest.TestCase):
         with patch('archive.budget.sync_usage', side_effect=ArchiveError('API unavailable')), \
                 patch('archive.budget.set_archive_enabled') as enabled:
             with self.assertRaises(ArchiveError):
-                admit(store, state, read_config())
+                admit(store, state, dict(read_config(), monthly_runtime_minutes=1000))
             enabled.assert_called_once_with(store, False)
 
     def test_reset_only_reenables_a_previous_month_budget_pause(self):

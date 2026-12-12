@@ -4,10 +4,10 @@ An independent archive worker for full Infrared Kick livestreams, publishing to
 [@archiveinfrared](https://youtube.com/@archiveinfrared) with the creator's permission.
 The existing `talonsight-pilot` repository is not modified or required.
 
-The separate [historical Rumble workflow](docs/HISTORICAL-ARCHIVE.md) is prepared
-for one eligible VOD weekly, with mandatory matching transcripts and the user's
-strict word filter. Historical publication is currently disabled pending verified
-Rumble access; new Kick archiving keeps its existing schedule.
+This worker watches the public Kick inventory and archives completed, eligible
+recordings oldest first. A late start still works. No monthly project cap, per-run
+upload count or clock-window check applies. The [historical Rumble importer](docs/HISTORICAL-ARCHIVE.md)
+remains disabled and has no scheduled trigger.
 
 ## Check the archive
 
@@ -16,7 +16,7 @@ Rumble access; new Kick archiving keeps its existing schedule.
   for the queue, pilot verification and upload outcomes.
 - Use [Operations](docs/OPERATIONS.md) for recovery and the
   [connection guide](docs/CONNECT-YOUTUBE.md) for reconnection.
-- Daily discovery uses Kick directly. Older transcript links remain in state as
+- Inventory discovery uses Kick directly. Older transcript links remain in state as
   provenance only. Historical Rumble screening has its own transcript requirements.
 
 ## Operating defaults
@@ -25,30 +25,22 @@ Rumble access; new Kick archiving keeps its existing schedule.
 | --- | --- |
 | Discovery | Infrared's recent public VOD index directly on Kick; no transcript dependency |
 | Destination | Exactly `@archiveinfrared`, checked against the authenticated channel ID every run |
-| Schedule | Once daily at 5:30 AM America/New_York (Eastern), with automatic daylight-saving adjustment; no evening check |
-| Upload volume | No weekly count cap; at most one transfer per run, admitted only within the monthly budget |
+| Wake-up | GitHub checks every four hours at minute 17 UTC. Manual checks work at any time. |
+| Upload volume | Drain the current snapshot serially, oldest first. New work can join on any later check. |
 | Initial pilot | One newest eligible complete recording, or an exact supplied VOD UUID |
 | Routine coverage | All unarchived recordings in Kick's current public completed VOD index, oldest first, including the existing backlog |
 | Source availability | No artificial age cutoff; require a valid non-future date, fresh Kick listing and complete accessible media |
 | Quality | Highest supported muxed audio/video rendition; original codecs, no re-encoding |
-| Runtime allowance | 1,000 repository runner minutes per UTC calendar month; reconcile rounded GitHub job durations, including CI, with conservative worker reservations |
+| Runtime accounting | Record rounded worker minutes. No monthly job-history sweep or project admission limit. |
 | Job ceiling | 45 minutes; media work stops after 40 minutes to leave checkpoint time |
 | Temporary storage | Up to 10 GB, with at least 2 GB left free |
 | Retention | Temporary footage removed after the attempt; diagnostic artifacts expire after seven days |
 | AI/API-model usage | None in routine discovery or transfer |
 
-Before a transfer, the worker reads repository Actions job history, rounds each job
-up to a minute, includes CI and reruns, and preserves larger crash reservations.
-It requires room for a full 45-minute job plus five minutes of safety headroom.
-If there is not enough room, it disables the archive workflow so idle polling does
-not keep consuming minutes. A separate five-minute-maximum job checks once at the
-start of each UTC month and re-enables only a prior-month budget pause.
-
-This is a conservative controller for this repository's standard Ubuntu runners,
-**not an account-wide billing cap**. It cannot cap other repositories or unrelated
-manual jobs/changes. GitHub account billing controls remain separate. If usage
-cannot be verified, automatic transfers pause. Budget takes priority over coverage;
-some allowance can remain unused because the next full attempt would not fit.
+The inventory poll is a fallback for a source without a completion event here.
+There is no production calendar. An empty check makes no YouTube request unless
+a previous upload needs reconciliation. Account billing and provider limits remain
+unchanged. The old clock branch and monthly reset are unnecessary for normal operation.
 
 ## Reliability behavior
 
@@ -78,9 +70,10 @@ some allowance can remain unused because the next full attempt would not fit.
 
 ## Coverage limits
 
-The 1,000-minute allowance takes priority over rescuing every stream. Removing the
-weekly cap lets the backlog clear at scheduled intervals, but expiry, source failures
-and the finite budget prevent an unconditional preservation guarantee.
+The worker leaves unstarted items for the next poll as runner time runs low.
+A failed source keeps its own diagnostic and retry state. The worker can then
+continue to another eligible recording. An uncertain upload stops that run and
+must be reconciled before that recording is eligible for another attempt.
 Discovery uses Kick's returned recent-recording window; it does not promise
 exhaustive historical pagination. Longer-than-12-hour streams, recordings that exceed available disk, unusual
 HLS layouts (encryption, gaps, discontinuities, separate audio, byte ranges), expired

@@ -46,7 +46,8 @@ def history_admitted(state, cfg, config, now=None):
     total = sum(state.get('budget', {}).get(month, {}).values())
     history_used = sum(state.get('history', {}).get('budget', {}).get(month, {}).values())
     reserve_minutes = config['run_reservation_minutes']
-    return (total + reserve_minutes + HEADROOM + cfg['kick_reserve_minutes'] <= config['monthly_runtime_minutes']
+    cap = config['monthly_runtime_minutes']
+    return ((cap is None or total + reserve_minutes + HEADROOM + cfg['kick_reserve_minutes'] <= cap)
             and history_used + reserve_minutes <= cfg['monthly_history_minutes'])
 
 
