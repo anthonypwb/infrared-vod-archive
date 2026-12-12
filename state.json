@@ -414,8 +414,15 @@
       "title": "2024-07-01 \ud83d\udd34 RED PILL NEWS | FREE PALESTINE \ud83c\uddf5\ud83c\uddf8 |"
     },
     "01a26360-e828-799b-baa9-7deebae49236": {
+      "archived_at": "2026-12-12T19:40:51.409928+00:00",
       "attempts": 1,
       "date": "2026-12-11",
+      "duration_check": {
+        "difference_seconds": 0.46833300000071176,
+        "source_seconds": 15462.531667,
+        "tolerance_seconds": 773.12658335,
+        "youtube_seconds": 15463.0
+      },
       "first_seen": "2026-12-11T10:31:02.769373+00:00",
       "id": "01a26360-e828-799b-baa9-7deebae49236",
       "is_pilot": false,
@@ -432,13 +439,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a26360-e828-799b-baa9-7deebae49236",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a26360-e828-799b-baa9-7deebae49236",
       "started_at": "2026-12-11T04:33:45+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "Get ready...",
       "upload_started_at": "2026-12-11T10:39:23.528708+00:00",
       "youtube_id": "-R-jeYkaSqQ"
