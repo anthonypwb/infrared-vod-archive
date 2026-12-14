@@ -462,14 +462,27 @@
       "first_seen": "2026-12-14T11:56:28.541818+00:00",
       "id": "01a272ca-5b50-751a-b94c-ad300d27de03",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 16368.215667,
+        "height": 1080,
+        "output_bytes": 9368960931,
+        "sample_decode_passed": true,
+        "segments": 1636,
+        "source_bytes": 9732855128,
+        "source_sha256": "41c79cf8f4784f382688fa8dfc9fbdcfdf66a1e3c3a94111fd330fc14c2cf8bc",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a272ca-5b50-751a-b94c-ad300d27de03",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a272ca-5b50-751a-b94c-ad300d27de03",
       "started_at": "2026-12-14T04:23:14+00:00",
-      "status": "downloading",
-      "title": "IT BEGINS."
+      "status": "uploading",
+      "title": "IT BEGINS.",
+      "upload_started_at": "2026-12-14T12:03:42.896242+00:00"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
