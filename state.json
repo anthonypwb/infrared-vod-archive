@@ -480,9 +480,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a272ca-5b50-751a-b94c-ad300d27de03",
       "started_at": "2026-12-14T04:23:14+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "IT BEGINS.",
-      "upload_started_at": "2026-12-14T12:03:42.896242+00:00"
+      "upload_started_at": "2026-12-14T12:03:42.896242+00:00",
+      "youtube_id": "QpRsXFSvNYs"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
