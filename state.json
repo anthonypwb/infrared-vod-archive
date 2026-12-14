@@ -340,7 +340,10 @@
   },
   "kick_monitoring_started_at": "2026-10-21T02:37:13.849267+00:00",
   "last_check": {
+    "eligible": 1,
+    "listed": 13,
     "mode": "auto",
+    "processed": [],
     "run": "49207759700-2",
     "started_at": "2026-12-14T11:56:26.234665+00:00"
   },
@@ -452,6 +455,21 @@
       "title": "Get ready...",
       "upload_started_at": "2026-12-11T10:39:23.528708+00:00",
       "youtube_id": "-R-jeYkaSqQ"
+    },
+    "01a272ca-5b50-751a-b94c-ad300d27de03": {
+      "attempts": 1,
+      "date": "2026-12-14",
+      "first_seen": "2026-12-14T11:56:28.541818+00:00",
+      "id": "01a272ca-5b50-751a-b94c-ad300d27de03",
+      "is_pilot": false,
+      "new_since_monitoring": true,
+      "public_vod_id": "01a272ca-5b50-751a-b94c-ad300d27de03",
+      "source_channel_id": 129849,
+      "source_provider": "kick",
+      "source_url": "https://kick.com/infrared/videos/01a272ca-5b50-751a-b94c-ad300d27de03",
+      "started_at": "2026-12-14T04:23:14+00:00",
+      "status": "downloading",
+      "title": "IT BEGINS."
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
