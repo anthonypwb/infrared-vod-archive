@@ -455,8 +455,15 @@
       "youtube_id": "-R-jeYkaSqQ"
     },
     "01a272ca-5b50-751a-b94c-ad300d27de03": {
+      "archived_at": "2026-12-14T12:17:37.891814+00:00",
       "attempts": 1,
       "date": "2026-12-14",
+      "duration_check": {
+        "difference_seconds": 0.7843329999996058,
+        "source_seconds": 16368.215667,
+        "tolerance_seconds": 818.4107833500001,
+        "youtube_seconds": 16369.0
+      },
       "first_seen": "2026-12-14T11:56:28.541818+00:00",
       "id": "01a272ca-5b50-751a-b94c-ad300d27de03",
       "is_pilot": false,
@@ -473,13 +480,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a272ca-5b50-751a-b94c-ad300d27de03",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a272ca-5b50-751a-b94c-ad300d27de03",
       "started_at": "2026-12-14T04:23:14+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "IT BEGINS.",
       "upload_started_at": "2026-12-14T12:03:42.896242+00:00",
       "youtube_id": "QpRsXFSvNYs"
