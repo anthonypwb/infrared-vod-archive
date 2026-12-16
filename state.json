@@ -521,9 +521,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a27d36-5738-7fbd-998e-243ccd007f62",
       "started_at": "2026-12-16T04:57:23+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "OUR CAUSE IS JUST",
-      "upload_started_at": "2026-12-16T09:22:26.996736+00:00"
+      "upload_started_at": "2026-12-16T09:22:26.996736+00:00",
+      "youtube_id": "I4--VJaJPcY"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
