@@ -496,8 +496,15 @@
       "youtube_id": "QpRsXFSvNYs"
     },
     "01a27d36-5738-7fbd-998e-243ccd007f62": {
+      "archived_at": "2026-12-16T21:05:01.233337+00:00",
       "attempts": 1,
       "date": "2026-12-16",
+      "duration_check": {
+        "difference_seconds": 0.28533299999980954,
+        "source_seconds": 11191.714667,
+        "tolerance_seconds": 559.58573335,
+        "youtube_seconds": 11192.0
+      },
       "first_seen": "2026-12-16T09:12:15.679782+00:00",
       "id": "01a27d36-5738-7fbd-998e-243ccd007f62",
       "is_pilot": false,
@@ -514,13 +521,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a27d36-5738-7fbd-998e-243ccd007f62",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a27d36-5738-7fbd-998e-243ccd007f62",
       "started_at": "2026-12-16T04:57:23+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "OUR CAUSE IS JUST",
       "upload_started_at": "2026-12-16T09:22:26.996736+00:00",
       "youtube_id": "I4--VJaJPcY"
