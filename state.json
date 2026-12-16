@@ -503,14 +503,27 @@
       "first_seen": "2026-12-16T09:12:15.679782+00:00",
       "id": "01a27d36-5738-7fbd-998e-243ccd007f62",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 11191.714667,
+        "height": 1080,
+        "output_bytes": 6449780966,
+        "sample_decode_passed": true,
+        "segments": 1118,
+        "source_bytes": 6693871976,
+        "source_sha256": "a159632c5de8ba9d1bf7f56c4366097f862c876c017b237f1a922b81953011d5",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a27d36-5738-7fbd-998e-243ccd007f62",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a27d36-5738-7fbd-998e-243ccd007f62",
       "started_at": "2026-12-16T04:57:23+00:00",
-      "status": "downloading",
-      "title": "OUR CAUSE IS JUST"
+      "status": "uploading",
+      "title": "OUR CAUSE IS JUST",
+      "upload_started_at": "2026-12-16T09:22:26.996736+00:00"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
