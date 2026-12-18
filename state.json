@@ -546,14 +546,27 @@
       "first_seen": "2026-12-18T15:01:40.314144+00:00",
       "id": "01a28755-5048-7dbb-85c0-8e73eeeb3ec6",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 13028.181667,
+        "height": 1080,
+        "output_bytes": 7463113783,
+        "sample_decode_passed": true,
+        "segments": 1302,
+        "source_bytes": 7752655264,
+        "source_sha256": "122910beb11c9b0666b54951853224427b1bfe7ac646c9e297ce29b03b6d4bd0",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a28755-5048-7dbb-85c0-8e73eeeb3ec6",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a28755-5048-7dbb-85c0-8e73eeeb3ec6",
       "started_at": "2026-12-18T04:07:25+00:00",
-      "status": "downloading",
-      "title": "AN EXPLOSIVE TRUTH"
+      "status": "uploading",
+      "title": "AN EXPLOSIVE TRUTH",
+      "upload_started_at": "2026-12-18T15:06:00.896921+00:00"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
