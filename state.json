@@ -539,8 +539,15 @@
       "youtube_id": "I4--VJaJPcY"
     },
     "01a28755-5048-7dbb-85c0-8e73eeeb3ec6": {
+      "archived_at": "2026-12-18T20:32:15.926583+00:00",
       "attempts": 1,
       "date": "2026-12-18",
+      "duration_check": {
+        "difference_seconds": 0.8183329999992566,
+        "source_seconds": 13028.181667,
+        "tolerance_seconds": 651.4090833500001,
+        "youtube_seconds": 13029.0
+      },
       "first_seen": "2026-12-18T15:01:40.314144+00:00",
       "id": "01a28755-5048-7dbb-85c0-8e73eeeb3ec6",
       "is_pilot": false,
@@ -557,13 +564,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a28755-5048-7dbb-85c0-8e73eeeb3ec6",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a28755-5048-7dbb-85c0-8e73eeeb3ec6",
       "started_at": "2026-12-18T04:07:25+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "AN EXPLOSIVE TRUTH",
       "upload_started_at": "2026-12-18T15:06:00.896921+00:00",
       "youtube_id": "l8DM4-s_soI"
