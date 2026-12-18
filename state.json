@@ -564,9 +564,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a28755-5048-7dbb-85c0-8e73eeeb3ec6",
       "started_at": "2026-12-18T04:07:25+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "AN EXPLOSIVE TRUTH",
-      "upload_started_at": "2026-12-18T15:06:00.896921+00:00"
+      "upload_started_at": "2026-12-18T15:06:00.896921+00:00",
+      "youtube_id": "l8DM4-s_soI"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
