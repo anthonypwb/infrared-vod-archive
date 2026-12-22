@@ -368,7 +368,9 @@
     "eligible": 2,
     "listed": 14,
     "mode": "auto",
-    "processed": [],
+    "processed": [
+      "01a29be7-7130-7fa5-a8f8-e8f73523cba3"
+    ],
     "run": "51010069579-1",
     "started_at": "2026-12-22T08:24:10.217984+00:00"
   },
@@ -623,17 +625,18 @@
       "youtube_id": "rlUJcRzdmqI"
     },
     "01a29bfe-8f28-71d4-9a18-c394803ff314": {
-      "attempts": 0,
+      "attempts": 1,
       "date": "2026-12-22",
       "first_seen": "2026-12-22T08:24:12.804755+00:00",
       "id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
+      "is_pilot": false,
       "new_since_monitoring": true,
       "public_vod_id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a29bfe-8f28-71d4-9a18-c394803ff314",
       "started_at": "2026-12-22T04:24:41+00:00",
-      "status": "discovered",
+      "status": "downloading",
       "title": "JIHAD."
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
