@@ -648,9 +648,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a29bfe-8f28-71d4-9a18-c394803ff314",
       "started_at": "2026-12-22T04:24:41+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "JIHAD.",
-      "upload_started_at": "2026-12-22T08:29:25.452357+00:00"
+      "upload_started_at": "2026-12-22T08:29:25.452357+00:00",
+      "youtube_id": "6Iy0y5Q_kc4"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
