@@ -365,7 +365,10 @@
   },
   "kick_monitoring_started_at": "2026-10-21T02:37:13.849267+00:00",
   "last_check": {
+    "eligible": 2,
+    "listed": 14,
     "mode": "auto",
+    "processed": [],
     "run": "51010069579-1",
     "started_at": "2026-12-22T08:24:10.217984+00:00"
   },
@@ -588,6 +591,35 @@
       "title": "AN EXPLOSIVE TRUTH",
       "upload_started_at": "2026-12-18T15:06:00.896921+00:00",
       "youtube_id": "l8DM4-s_soI"
+    },
+    "01a29be7-7130-7fa5-a8f8-e8f73523cba3": {
+      "attempts": 1,
+      "date": "2026-12-22",
+      "first_seen": "2026-12-22T08:24:12.804764+00:00",
+      "id": "01a29be7-7130-7fa5-a8f8-e8f73523cba3",
+      "is_pilot": false,
+      "new_since_monitoring": true,
+      "public_vod_id": "01a29be7-7130-7fa5-a8f8-e8f73523cba3",
+      "source_channel_id": 129849,
+      "source_provider": "kick",
+      "source_url": "https://kick.com/infrared/videos/01a29be7-7130-7fa5-a8f8-e8f73523cba3",
+      "started_at": "2026-12-22T03:59:26+00:00",
+      "status": "downloading",
+      "title": "JIHAD."
+    },
+    "01a29bfe-8f28-71d4-9a18-c394803ff314": {
+      "attempts": 0,
+      "date": "2026-12-22",
+      "first_seen": "2026-12-22T08:24:12.804755+00:00",
+      "id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
+      "new_since_monitoring": true,
+      "public_vod_id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
+      "source_channel_id": 129849,
+      "source_provider": "kick",
+      "source_url": "https://kick.com/infrared/videos/01a29bfe-8f28-71d4-9a18-c394803ff314",
+      "started_at": "2026-12-22T04:24:41+00:00",
+      "status": "discovered",
+      "title": "JIHAD."
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
