@@ -628,8 +628,15 @@
       "youtube_id": "rlUJcRzdmqI"
     },
     "01a29bfe-8f28-71d4-9a18-c394803ff314": {
+      "archived_at": "2026-12-22T12:25:05.263805+00:00",
       "attempts": 1,
       "date": "2026-12-22",
+      "duration_check": {
+        "difference_seconds": 0.7013329999999769,
+        "source_seconds": 7037.298667,
+        "tolerance_seconds": 351.86493335,
+        "youtube_seconds": 7038.0
+      },
       "first_seen": "2026-12-22T08:24:12.804755+00:00",
       "id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
       "is_pilot": false,
@@ -646,13 +653,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a29bfe-8f28-71d4-9a18-c394803ff314",
       "started_at": "2026-12-22T04:24:41+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "JIHAD.",
       "upload_started_at": "2026-12-22T08:29:25.452357+00:00",
       "youtube_id": "6Iy0y5Q_kc4"
