@@ -630,14 +630,27 @@
       "first_seen": "2026-12-22T08:24:12.804755+00:00",
       "id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 7037.298667,
+        "height": 1080,
+        "output_bytes": 4022784781,
+        "sample_decode_passed": true,
+        "segments": 701,
+        "source_bytes": 4182868212,
+        "source_sha256": "fed0c69bd66430ffa9b316f0c8a695b2a50ad5b1f96f59670212c801cfab1338",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a29bfe-8f28-71d4-9a18-c394803ff314",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a29bfe-8f28-71d4-9a18-c394803ff314",
       "started_at": "2026-12-22T04:24:41+00:00",
-      "status": "downloading",
-      "title": "JIHAD."
+      "status": "uploading",
+      "title": "JIHAD.",
+      "upload_started_at": "2026-12-22T08:29:25.452357+00:00"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
