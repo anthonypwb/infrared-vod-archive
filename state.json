@@ -371,7 +371,10 @@
   },
   "kick_monitoring_started_at": "2026-10-21T02:37:13.849267+00:00",
   "last_check": {
+    "eligible": 1,
+    "listed": 14,
     "mode": "auto",
+    "processed": [],
     "run": "51285904816-1",
     "started_at": "2026-12-23T08:23:49.791116+00:00"
   },
@@ -668,6 +671,21 @@
       "title": "JIHAD.",
       "upload_started_at": "2026-12-22T08:29:25.452357+00:00",
       "youtube_id": "6Iy0y5Q_kc4"
+    },
+    "01a2a0c7-5238-7662-b21d-79ca93b4e2db": {
+      "attempts": 1,
+      "date": "2026-12-23",
+      "first_seen": "2026-12-23T08:23:53.019849+00:00",
+      "id": "01a2a0c7-5238-7662-b21d-79ca93b4e2db",
+      "is_pilot": false,
+      "new_since_monitoring": true,
+      "public_vod_id": "01a2a0c7-5238-7662-b21d-79ca93b4e2db",
+      "source_channel_id": 129849,
+      "source_provider": "kick",
+      "source_url": "https://kick.com/infrared/videos/01a2a0c7-5238-7662-b21d-79ca93b4e2db",
+      "started_at": "2026-12-23T02:42:27+00:00",
+      "status": "downloading",
+      "title": "CUBA"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
