@@ -384,7 +384,10 @@
   },
   "kick_monitoring_started_at": "2026-10-21T02:37:13.849267+00:00",
   "last_check": {
+    "eligible": 1,
+    "listed": 14,
     "mode": "auto",
+    "processed": [],
     "run": "51784644162-1",
     "started_at": "2026-12-25T12:24:52.996643+00:00"
   },
@@ -720,7 +723,7 @@
       "youtube_id": "hkEEsOw7rOg"
     },
     "01a2ab3e-8d08-78a3-a320-e17477a48050": {
-      "attempts": 1,
+      "attempts": 2,
       "date": "2026-12-25",
       "first_seen": "2026-12-25T08:23:44.196581+00:00",
       "id": "01a2ab3e-8d08-78a3-a320-e17477a48050",
@@ -733,7 +736,7 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2ab3e-8d08-78a3-a320-e17477a48050",
       "started_at": "2026-12-25T03:28:53+00:00",
-      "status": "retry",
+      "status": "downloading",
       "title": "COMMUNIST CHRISTMAS"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
