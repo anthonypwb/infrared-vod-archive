@@ -728,12 +728,14 @@
       "id": "01a2ab3e-8d08-78a3-a320-e17477a48050",
       "is_pilot": false,
       "new_since_monitoring": true,
+      "note": "Unsupported HLS #EXT-X-DISCONTINUITY before segment 18",
       "public_vod_id": "01a2ab3e-8d08-78a3-a320-e17477a48050",
+      "retry_after": "2026-12-25T08:38:46.833353+00:00",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2ab3e-8d08-78a3-a320-e17477a48050",
       "started_at": "2026-12-25T03:28:53+00:00",
-      "status": "downloading",
+      "status": "retry",
       "title": "COMMUNIST CHRISTMAS"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
