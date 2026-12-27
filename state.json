@@ -765,9 +765,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2ab3e-8d08-78a3-a320-e17477a48050",
       "started_at": "2026-12-25T03:28:53+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "COMMUNIST CHRISTMAS",
-      "upload_started_at": "2026-12-27T23:30:06.384759+00:00"
+      "upload_started_at": "2026-12-27T23:30:06.384759+00:00",
+      "youtube_id": "vYeNUGtOR2Y"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
