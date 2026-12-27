@@ -248,6 +248,23 @@ def parse_playlist(text, base):
     return rows
 
 
+def parse_restarted_recording(text, base):
+    # The verified opening ends in a single 60 fps keyframe. Kick then
+    # restarts the MPEG-TS clock. Parse both periods without losing that frame.
+    lines = [line.strip() for line in text.splitlines()]
+    marker = "#EXT-X-DISCONTINUITY"
+    if lines.count(marker) != 1 or lines[-1] != "#EXT-X-ENDLIST" or lines.count("#EXT-X-ENDLIST") != 1:
+        raise ArchiveError("Unexpected playlist for clock restart")
+    index = lines.index(marker)
+    first = parse_playlist("\n".join(lines[:index] + ["#EXT-X-ENDLIST"]), base)
+    second = parse_playlist("\n".join(["#EXTM3U"] + lines[index+1:]), base)
+    if ([s["duration"] for s in first] != [10.0]*16 + [0.001] or len(second) != 1141
+            or abs(sum(s["duration"] for s in second) - 11419.334) > .001):
+        raise ArchiveError("Unexpected segment layout at clock restart")
+    second[0]["clock_restart"] = True
+    return first + second
+
+
 def probe_file(path, expected):
     completed = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
                                capture_output=True, timeout=30)
@@ -313,15 +330,40 @@ def acquire(rows, path, config, gate):
             raise ArchiveError(f"Remuxed output reached the temporary file limit of {cap} bytes")
 
     digest = hashlib.sha256()
+    inputs = ["-protocol_whitelist", "pipe", "-f", "mpegts", "-i", "pipe:0"]
+    start, total = 0, 0
+    if len(rows) > 17 and rows[17].get("clock_restart"):
+        # Only the short opening is staged. No URLs go into the local concat file.
+        opening = path.parent / "opening.ts"
+        with opening.open("xb") as out:
+            for row in rows[:17]:
+                gate()
+                status, _, body = request(row["url"], headers=HEADERS, limit=10_000_000)
+                if status != 200 or body[:1] != b"G" or body[188:189] != b"G":
+                    raise ArchiveError("Opening segment missing or invalid")
+                total += len(body)
+                if total >= cap or shutil.disk_usage(path.parent).free - len(body) < config["disk_reserve_bytes"]:
+                    raise ArchiveError("Insufficient space for opening")
+                digest.update(body)
+                out.write(body)
+        if digest.hexdigest() != "babbcd0858028efc57cdf9a3f1a5b4d448a875357a76455193cb48d6f718ee3d":
+            raise ArchiveError("Opening differs from inspected source")
+        manifest = path.parent / "parts.ffconcat"
+        manifest.write_text("ffconcat version 1.0\nfile 'opening.ts'\nduration 160.016667\nfile 'pipe:0'\n")
+        cap -= total + manifest.stat().st_size
+        if cap <= 0:
+            raise ArchiveError("Insufficient space after staging opening")
+        inputs = ["-protocol_whitelist", "file,pipe", "-f", "concat", "-safe", "0", "-i", str(manifest)]
+        start = 17
     with tempfile.TemporaryFile() as err:
         process = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y",
-                                    "-protocol_whitelist", "pipe", "-f", "mpegts", "-i", "pipe:0",
+                                    *inputs,
                                     "-map", "0:v:0", "-map", "0:a:0", "-c", "copy", "-f", "mp4", str(path)],
                                    stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=err,
                                    preexec_fn=limit_output_file if os.name == "posix" else None)
-        total, segment = 0, 0
+        segment = start
         try:
-            for segment, row in enumerate(rows, 1):
+            for segment, row in enumerate(rows[start:], start+1):
                 gate()
                 status, _, body = request(row["url"], headers=HEADERS, limit=100_000_000)
                 if status != 200 or not body:
@@ -329,6 +371,8 @@ def acquire(rows, path, config, gate):
                 # Reject HTML/error bodies and unsupported media instead of silently skipping.
                 if len(body) < 188 or body[0] != 0x47 or (len(body) > 188 and body[188] != 0x47):
                     raise ArchiveError("Source segment is not MPEG-TS")
+                if start and segment == 18 and hashlib.sha256(body).hexdigest() != "817ac55282f6063d68bf060830a9ddd4a1cfa9c509dc6997e93a6e531eb40372":
+                    raise ArchiveError("Restart segment differs from inspected source")
                 total += len(body)
                 check_output_limit()
                 if shutil.disk_usage(path.parent).free < config["disk_reserve_bytes"]:
@@ -347,5 +391,12 @@ def acquire(rows, path, config, gate):
             if process.poll() is None:
                 process.kill()
                 process.wait()
+    if start:
+        sample = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-ss", "154", "-i", str(path),
+                                 "-t", "14", "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"],
+                                capture_output=True, timeout=60)
+        if sample.returncode:
+            raise ArchiveError("Decode across clock restart failed")
     return {**probe_file(path, expected), "source_sha256": digest.hexdigest(),
+            **({"clock_restart_before_segment": 18, "join_decode_passed": True} if start else {}),
             "source_bytes": total, "output_bytes": path.stat().st_size, "segments": len(rows)}

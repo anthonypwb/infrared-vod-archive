@@ -15,6 +15,25 @@ from .budget import admit, has_room, pause
 from .youtube import YouTube
 
 
+RECOVERY_ID = "01a2ab3e-8d08-78a3-a320-e17477a48050"
+
+
+def recovery_run():
+    # One operator-requested recovery of the failed preflight, never a new poll.
+    return (os.environ.get("GITHUB_RUN_ID") == "51813690015"
+            and os.environ.get("GITHUB_RUN_ATTEMPT") == "2")
+
+
+def recovery_candidate(vod):
+    return (recovery_run() and vod.get("id") == RECOVERY_ID
+            and vod.get("public_vod_id") == RECOVERY_ID
+            and vod.get("started_at") == "2026-12-25T03:28:53+00:00"
+            and vod.get("title") == "COMMUNIST CHRISTMAS"
+            and vod.get("status") == "retry" and vod.get("attempts") == 3
+            and vod.get("note") == "Unsupported HLS #EXT-X-DISCONTINUITY before segment 18"
+            and not any(vod.get(k) for k in ("youtube_id", "upload_started_at", "media")))
+
+
 def discover(config):
     return discover_kick(config)
 
@@ -49,7 +68,7 @@ def can_attempt(vod, config, now=None):
     now = now or utcnow()
     if vod["status"] not in ("discovered", "retry", "downloading"):
         return False
-    if vod.get("attempts", 0) >= config["max_transfer_attempts"]:
+    if vod.get("attempts", 0) >= config["max_transfer_attempts"] and not recovery_candidate(vod):
         return False
     if not eligible_date(vod.get("date"), config["max_source_age_days"], now.date()):
         return False
@@ -88,6 +107,10 @@ def reconcile(state, youtube, store):
 
 def run(mode, vod_id=None):
     config = read_config()
+    if recovery_run():
+        if mode != "auto" or vod_id:
+            raise ArchiveError("Unexpected recovery invocation")
+        vod_id = RECOVERY_ID
     if mode == "discover":
         rows = discover(config)
         recent = [v for v in rows if eligible_date(v["date"], config["max_source_age_days"])]
@@ -181,6 +204,8 @@ def run(mode, vod_id=None):
             return
         rows = discover(config)
         merge_inventory(state, rows)
+        if recovery_run() and not recovery_candidate(state["vods"].get(RECOVERY_ID, {})):
+            raise ArchiveError("Recording is no longer awaiting playlist recovery")
         if "monitoring_started_at" not in state:
             state["monitoring_started_at"] = timestamp()
         current_ids = {row["id"] for row in rows}
@@ -274,7 +299,11 @@ def transfer(vod, rows, mode, config, state, store, youtube, gate):
         if not eligible_date(vod.get("date"), config["max_source_age_days"]):
             raise ArchiveError("Source date is missing or outside the allowed age")
         variant, playlist = resolve(master)
-        segments = parse_playlist(playlist, variant)
+        if recovery_run() and vod["id"] == RECOVERY_ID:
+            from .source import parse_restarted_recording
+            segments = parse_restarted_recording(playlist, variant)
+        else:
+            segments = parse_playlist(playlist, variant)
         if sum(s["duration"] for s in segments) > config["max_source_duration_seconds"]:
             raise ArchiveError("Source exceeds the full-upload duration limit")
         # Completed source must remain unchanged across a short settling period.
