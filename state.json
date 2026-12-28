@@ -779,8 +779,15 @@
       "youtube_id": "vYeNUGtOR2Y"
     },
     "01a2bac4-7558-7fdd-b389-34852af6e1e6": {
+      "archived_at": "2026-12-28T12:27:10.397657+00:00",
       "attempts": 1,
       "date": "2026-12-28",
+      "duration_check": {
+        "difference_seconds": 0.11833300000034797,
+        "source_seconds": 14313.881667,
+        "tolerance_seconds": 715.69408335,
+        "youtube_seconds": 14314.0
+      },
       "first_seen": "2026-12-28T08:26:04.003526+00:00",
       "id": "01a2bac4-7558-7fdd-b389-34852af6e1e6",
       "is_pilot": false,
@@ -797,13 +804,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a2bac4-7558-7fdd-b389-34852af6e1e6",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2bac4-7558-7fdd-b389-34852af6e1e6",
       "started_at": "2026-12-28T03:49:27+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "CLASS IN SESSION.",
       "upload_started_at": "2026-12-28T08:46:26.426311+00:00",
       "youtube_id": "M1-XaGupfiQ"
