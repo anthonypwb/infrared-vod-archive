@@ -804,9 +804,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2bac4-7558-7fdd-b389-34852af6e1e6",
       "started_at": "2026-12-28T03:49:27+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "CLASS IN SESSION.",
-      "upload_started_at": "2026-12-28T08:46:26.426311+00:00"
+      "upload_started_at": "2026-12-28T08:46:26.426311+00:00",
+      "youtube_id": "M1-XaGupfiQ"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
