@@ -736,8 +736,15 @@
       "youtube_id": "hkEEsOw7rOg"
     },
     "01a2ab3e-8d08-78a3-a320-e17477a48050": {
+      "archived_at": "2026-12-28T00:40:43.092447+00:00",
       "attempts": 4,
       "date": "2026-12-25",
+      "duration_check": {
+        "difference_seconds": 0.6346670000002632,
+        "source_seconds": 11579.365333,
+        "tolerance_seconds": 578.96826665,
+        "youtube_seconds": 11580.0
+      },
       "first_seen": "2026-12-25T08:23:44.196581+00:00",
       "id": "01a2ab3e-8d08-78a3-a320-e17477a48050",
       "is_pilot": false,
@@ -756,14 +763,14 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a2ab3e-8d08-78a3-a320-e17477a48050",
       "retry_after": "2026-12-25T16:36:18.909499+00:00",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2ab3e-8d08-78a3-a320-e17477a48050",
       "started_at": "2026-12-25T03:28:53+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "COMMUNIST CHRISTMAS",
       "upload_started_at": "2026-12-27T23:30:06.384759+00:00",
       "youtube_id": "vYeNUGtOR2Y"
