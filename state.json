@@ -835,14 +835,27 @@
       "first_seen": "2026-12-30T07:50:27.209763+00:00",
       "id": "01a2c540-0588-745c-9376-31568a1b7c56",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 8886.198667,
+        "height": 1080,
+        "output_bytes": 5090662601,
+        "sample_decode_passed": true,
+        "segments": 888,
+        "source_bytes": 5289881584,
+        "source_sha256": "87b7c16ec285aa994cfb1ed335b9c7abe69fd48fb56667bd63861b9efece1ad5",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a2c540-0588-745c-9376-31568a1b7c56",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2c540-0588-745c-9376-31568a1b7c56",
       "started_at": "2026-12-30T04:40:37+00:00",
-      "status": "downloading",
-      "title": "CUBA"
+      "status": "uploading",
+      "title": "CUBA",
+      "upload_started_at": "2026-12-30T07:58:19.640366+00:00"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
