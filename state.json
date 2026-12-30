@@ -853,9 +853,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2c540-0588-745c-9376-31568a1b7c56",
       "started_at": "2026-12-30T04:40:37+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "CUBA",
-      "upload_started_at": "2026-12-30T07:58:19.640366+00:00"
+      "upload_started_at": "2026-12-30T07:58:19.640366+00:00",
+      "youtube_id": "8Kh8_BUXhPI"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
