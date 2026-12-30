@@ -828,8 +828,15 @@
       "youtube_id": "M1-XaGupfiQ"
     },
     "01a2c540-0588-745c-9376-31568a1b7c56": {
+      "archived_at": "2026-12-30T08:24:29.831090+00:00",
       "attempts": 1,
       "date": "2026-12-30",
+      "duration_check": {
+        "difference_seconds": 0.8013329999994312,
+        "source_seconds": 8886.198667,
+        "tolerance_seconds": 444.30993335000005,
+        "youtube_seconds": 8887.0
+      },
       "first_seen": "2026-12-30T07:50:27.209763+00:00",
       "id": "01a2c540-0588-745c-9376-31568a1b7c56",
       "is_pilot": false,
@@ -846,13 +853,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a2c540-0588-745c-9376-31568a1b7c56",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2c540-0588-745c-9376-31568a1b7c56",
       "started_at": "2026-12-30T04:40:37+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "CUBA",
       "upload_started_at": "2026-12-30T07:58:19.640366+00:00",
       "youtube_id": "8Kh8_BUXhPI"
