@@ -905,9 +905,10 @@
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "started_at": "2027-01-01T04:58:30+00:00",
-      "status": "uploading",
+      "status": "uploaded_pending",
       "title": "NEW YEARS ADDRESS",
-      "upload_started_at": "2027-01-01T08:32:40.840978+00:00"
+      "upload_started_at": "2027-01-01T08:32:40.840978+00:00",
+      "youtube_id": "vD7iwHPm8Sk"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
