@@ -880,8 +880,15 @@
       "youtube_id": "8Kh8_BUXhPI"
     },
     "01a2cf9d-1cf0-7b17-b66b-313b65056e7c": {
+      "archived_at": "2027-01-01T12:25:45.713475+00:00",
       "attempts": 1,
       "date": "2027-01-01",
+      "duration_check": {
+        "difference_seconds": 0.9513330000008864,
+        "source_seconds": 11218.048667,
+        "tolerance_seconds": 560.90243335,
+        "youtube_seconds": 11219.0
+      },
       "first_seen": "2027-01-01T08:24:12.811603+00:00",
       "id": "01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "is_pilot": false,
@@ -898,13 +905,13 @@
         "width": 1920
       },
       "new_since_monitoring": true,
-      "note": "YouTube is still processing the upload",
+      "note": "Public upload verified; duration within creator-authorized edit tolerance",
       "public_vod_id": "01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "started_at": "2027-01-01T04:58:30+00:00",
-      "status": "uploaded_pending",
+      "status": "archived",
       "title": "NEW YEARS ADDRESS",
       "upload_started_at": "2027-01-01T08:32:40.840978+00:00",
       "youtube_id": "vD7iwHPm8Sk"
