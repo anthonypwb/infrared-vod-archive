@@ -900,6 +900,7 @@
         "width": 1920
       },
       "new_since_monitoring": true,
+      "note": "YouTube is still processing the upload",
       "public_vod_id": "01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "source_channel_id": 129849,
       "source_provider": "kick",
