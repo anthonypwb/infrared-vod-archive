@@ -429,7 +429,10 @@
   },
   "kick_monitoring_started_at": "2026-10-21T02:37:13.849267+00:00",
   "last_check": {
+    "eligible": 1,
+    "listed": 14,
     "mode": "auto",
+    "processed": [],
     "run": "53112704322-1",
     "started_at": "2027-01-01T08:24:10.493474+00:00"
   },
@@ -877,6 +880,21 @@
       "title": "CUBA",
       "upload_started_at": "2026-12-30T07:58:19.640366+00:00",
       "youtube_id": "8Kh8_BUXhPI"
+    },
+    "01a2cf9d-1cf0-7b17-b66b-313b65056e7c": {
+      "attempts": 1,
+      "date": "2027-01-01",
+      "first_seen": "2027-01-01T08:24:12.811603+00:00",
+      "id": "01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
+      "is_pilot": false,
+      "new_since_monitoring": true,
+      "public_vod_id": "01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
+      "source_channel_id": 129849,
+      "source_provider": "kick",
+      "source_url": "https://kick.com/infrared/videos/01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
+      "started_at": "2027-01-01T04:58:30+00:00",
+      "status": "downloading",
+      "title": "NEW YEARS ADDRESS"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
