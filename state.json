@@ -887,14 +887,27 @@
       "first_seen": "2027-01-01T08:24:12.811603+00:00",
       "id": "01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "is_pilot": false,
+      "media": {
+        "audio_codec": "aac",
+        "duration_seconds": 11218.048667,
+        "height": 1080,
+        "output_bytes": 6457919371,
+        "sample_decode_passed": true,
+        "segments": 1122,
+        "source_bytes": 6708542932,
+        "source_sha256": "296ef863008ad4109e37741f35259add6deedfc10b5325a846e8b4887efe86cb",
+        "video_codec": "h264",
+        "width": 1920
+      },
       "new_since_monitoring": true,
       "public_vod_id": "01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "source_channel_id": 129849,
       "source_provider": "kick",
       "source_url": "https://kick.com/infrared/videos/01a2cf9d-1cf0-7b17-b66b-313b65056e7c",
       "started_at": "2027-01-01T04:58:30+00:00",
-      "status": "downloading",
-      "title": "NEW YEARS ADDRESS"
+      "status": "uploading",
+      "title": "NEW YEARS ADDRESS",
+      "upload_started_at": "2027-01-01T08:32:40.840978+00:00"
     },
     "01b75999-cac8-4153-b7fe-53ddacd54b59": {
       "attempts": 0,
